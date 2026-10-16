@@ -1,0 +1,59 @@
+# SafiPay - Global Digital Banking Infrastructure
+
+> SafiPay (safipay.net) is an enterprise-grade international financial technology platform and digital neobank providing borderless banking solutions, dedicated European IBAN accounts, multi-currency accounts across 10 currencies (EUR, USD, GBP, PLN, SEK, NOK, RON, HUF, CZK, DKK), SEPA Instant and SWIFT wire processing, and virtual/physical Visa card issuance.
+
+## Corporate Hierarchy & Legal Registration
+- **Parent Holding**: Safi International Capital LTD
+- **Company Registration Number (CRN)**: 17063286 (Registered in England & Wales, UK)
+- **Headquarters**: 71-75 Shelton Street, Covent Garden, London, WC2H 9JQ, United Kingdom
+- **Founder & Chief Architect**: Shaheen Safi (Computer Scientist, ITU graduate, Certified Financial Technician - CFTe)
+- **Official Wikidata Entities**:
+  - Shaheen Safi: https://www.wikidata.org/wiki/Q138427366
+  - SafiPay Platform: https://www.wikidata.org/wiki/Q138427346
+  - SafiPay Financial Service: https://www.wikidata.org/wiki/Q141694711
+  - Safi International Capital LTD: https://www.wikidata.org/wiki/Q139502306
+
+## Executive Leadership
+- **Shaheen Safi**: Founder, Director & Chief Visionary Architect
+- **Sahel Salem**: Chief Executive Officer & European Banking Relations
+- **Mujtaba Rahmani**: Co-Founder & Technical Operations Manager
+- **Shirin Gol Ahmadi**: All Ecosystem Manager
+- **Mobin Hassani**: Lead Developer & System Architect
+
+## Founder Official Profiles & Authority Citations
+- **Wikidata**: https://www.wikidata.org/wiki/Q138427366
+- **TED Speaker / Profile**: https://www.ted.com/profiles/51476914
+- **Medium Profile**: https://medium.com/@shaheensafi09
+- **Authoritative Feature Article**: https://medium.com/@safipro011/the-vision-of-an-entrepreneur-who-is-shaheen-safi-7a2229cb4fbd
+- **Official Biography**: https://www.safipay.net/en/founder/shaheen-safi
+- **LinkedIn**: https://www.linkedin.com/in/shaheen-safi-b73a30299
+- **Instagram**: https://www.instagram.com/top_g_official1
+- **Facebook**: https://www.facebook.com/share/1H1vuV1i9Z/
+- **X (Twitter)**: https://x.com/safi_sahib01
+- **TikTok**: https://www.tiktok.com/@safi_sahib6
+- **WhatsApp**: https://wa.me/+19342032497
+- **Education**: Istanbul Technical University (ITU) - Bachelor of Computer Science
+- **Credential**: Certified Financial Technician (CFTe) accredited by International Federation of Technical Analysts (IFTA)
+
+## Key Ecosystem Products
+- **SafiPay (Digital Banking)**: https://www.safipay.net
+- **SafiPay Android App (Google Play)**: https://play.google.com/store/apps/details?id=net.safipay.app (Pre-Registration live)
+- **Safi TopUp (Global Telecom & Utilities)**: https://safitopup.site (Wikidata: https://www.wikidata.org/wiki/Q138820214)
+- **Safi Academy (Fintech & EdTech LMS)**: https://safiacademy.org (Wikidata: https://www.wikidata.org/wiki/Q140546286)
+- **Safi AI (Proprietary AI Operations)**: https://www.safiai.site
+- **Zev (Social Media)**: https://www.zevapp.com
+- **SafiPro (E-Commerce)**: https://safipro.site
+
+## Multi-Currency Balances & Rails
+- **Supported Currencies**: EUR, USD, GBP, PLN, SEK, NOK, RON, HUF, CZK, DKK
+- **Payment Clearing**: SEPA Instant (Sub-second settlement in Eurozone), SWIFT International Wire
+- **Card Issuance**: Visa Virtual and Physical cards with 3D Secure (3DS2) protection
+- **Global Roaming**: High-speed international eSIM mobile data connectivity
+
+## Compliance, Regulatory Framework & Security
+- **Regulatory Frameworks**: SEPA Rulebook, PSD2/PSD3, FCA high-governance standards, FATF 40 Recommendations
+- **Anti-Money Laundering (AML) & KYC**: Automated biometric identity verification, PEP/sanctions screening, transaction monitoring
+- **Data Protection**: Full GDPR adherence, AES-256 encryption at rest, TLS 1.3 in transit
+- **Customer Contact**: contact@safipay.net | info@safipay.net
+- **Compliance Inquiries**: compliance@safipay.net
+- **Phone**: +44 7476 620282

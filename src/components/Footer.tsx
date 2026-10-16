@@ -36,6 +36,24 @@ const XIcon = ({ size = 14 }) => (
   </svg>
 );
 
+const WikidataIcon = ({ size = 16 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
+    <path d="M0 6h2.4v12H0zm3.6 0H6v12H3.6zm3.6 0h2.4v12H7.2zm3.6 0h2.4v12h-2.4zm3.6 0h2.4v12H14.4zm3.6 0h2.4v12H18zm3.6 0H24v12h-2.4z"/>
+  </svg>
+);
+
+const TedIcon = ({ size = 16 }) => (
+  <span className="font-black text-[10px] tracking-tight text-red-500 font-sans leading-none">TED</span>
+);
+
+const MediumIcon = ({ size = 15 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
+    <circle cx="6.5" cy="12" r="5" />
+    <ellipse cx="14.5" cy="12" rx="2.8" ry="4.8" />
+    <ellipse cx="20.5" cy="12" rx="1.2" ry="4.5" />
+  </svg>
+);
+
 export default function Footer() {
   const pathname = usePathname();
   const currentLang = pathname ? pathname.split('/')[1] || 'fa' : 'fa';
@@ -281,6 +299,9 @@ export default function Footer() {
       href: `/${currentLang}/founder/shaheen-safi`,
       accent: 'from-amber-500/30 to-transparent',
       socials: [
+        { href: 'https://www.wikidata.org/wiki/Q138427366', icon: <WikidataIcon size={15} />, hover: 'hover:text-[#339966]' },
+        { href: 'https://www.ted.com/profiles/51476914', icon: <TedIcon size={14} />, hover: 'hover:text-red-400' },
+        { href: 'https://medium.com/@shaheensafi09', icon: <MediumIcon size={14} />, hover: 'hover:text-white' },
         { href: 'https://facebook.com/share/1H1vuV1i9Z/', icon: <Facebook size={16} />, hover: 'hover:text-[#1877F2]' },
         { href: 'https://x.com/safi_sahib01', icon: <XIcon size={14} />, hover: 'hover:text-white' },
         { href: 'https://www.linkedin.com/in/shaheen-safi-b73a30299', icon: <Linkedin size={16} />, hover: 'hover:text-[#0A66C2]' },

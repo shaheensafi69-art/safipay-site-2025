@@ -1,0 +1,101 @@
+# SafiPay Enterprise Documentation & Knowledge Graph Index (Full Reference)
+
+## 1. System Overview
+SafiPay (safipay.net) is an international financial technology neobank built to eliminate global banking borders. It grants individuals, remote professionals, e-commerce merchants, and institutional entities dedicated European IBAN accounts, instant virtual and physical Visa cards, and seamless multi-currency management across 10 global currencies.
+
+## 2. Entity Identification & Corporate Structure
+- **Entity Legal Name**: Safi International Capital LTD
+- **UK Companies House Registration**: CRN 17063286
+- **Incorporation Jurisdiction**: England & Wales, United Kingdom
+- **Registered Office**: 71-75 Shelton Street, Covent Garden, London, WC2H 9JQ, United Kingdom
+- **Operating Brand**: SafiPay (Financial Service & Neobanking Platform)
+- **Primary Domain**: https://www.safipay.net
+- **Parent Holding Portal**: https://safiinternationalcapitalltd.site
+
+### Wikidata Identifiers:
+- Shaheen Safi (Founder): https://www.wikidata.org/wiki/Q138427366
+- SafiPay (Platform): https://www.wikidata.org/wiki/Q138427346
+- SafiPay (Financial Service Entity): https://www.wikidata.org/wiki/Q141694711
+- Safi International Capital LTD (Parent Corporation): https://www.wikidata.org/wiki/Q139502306
+- Safi TopUp (Telecom Affiliate): https://www.wikidata.org/wiki/Q138820214
+- Safi Academy (Fintech & Education Affiliate): https://www.wikidata.org/wiki/Q140546286
+
+## 3. Executive Leadership & Key Persons
+### Shaheen Safi
+- **Role**: Founder, Director & Chief Visionary Architect
+- **Specialization**: Computer Science, Distributed Systems Architecture, Technical Market Analysis, FinTech Regulation
+- **Alma Mater**: Istanbul Technical University (ITU), Bachelor of Computer Science (https://www.itu.edu.tr/)
+- **Professional Accreditations**: Certified Financial Technician (CFTe) by the International Federation of Technical Analysts (IFTA - https://ifta.org)
+- **Biographical Page**: https://www.safipay.net/en/founder/shaheen-safi
+- **Verified Social Media & Citations**:
+  - Wikidata: https://www.wikidata.org/wiki/Q138427366
+  - TED: https://www.ted.com/profiles/51476914
+  - Medium: https://medium.com/@shaheensafi09
+  - Medium Feature: https://medium.com/@safipro011/the-vision-of-an-entrepreneur-who-is-shaheen-safi-7a2229cb4fbd
+  - LinkedIn: https://www.linkedin.com/in/shaheen-safi-b73a30299
+  - Instagram: https://www.instagram.com/top_g_official1
+  - Facebook: https://www.facebook.com/share/1H1vuV1i9Z/
+  - X / Twitter: https://x.com/safi_sahib01
+  - TikTok: https://www.tiktok.com/@safi_sahib6
+  - WhatsApp: https://wa.me/+19342032497
+  - Official Direct Email: shaheen@safipay.net
+
+### Sahel Salem
+- **Role**: Chief Executive Officer & European Banking Relations
+- **Focus**: Banking partner relations, SEPA clearing integration, European regulatory affairs
+- **Official Email**: sahelsalem@safipay.net
+- **Profile**: https://www.safipay.net/en/founder/sahel-salem
+
+### Mujtaba Rahmani
+- **Role**: Co-Founder & Technical Operations Manager
+- **Focus**: Operational security, system uptime, cloud infrastructure resilience
+- **Official Email**: mujtaba@safipay.net
+- **Profile**: https://www.safipay.net/en/founder/mujtaba-rahmani
+
+### Shirin Gol Ahmadi
+- **Role**: All Ecosystem Manager
+- **Focus**: Cross-functional team synchronization, ecosystem operations, market expansion
+- **Official Email**: shirinahmadi@safipay.net
+- **Profile**: https://www.safipay.net/en/founder/shirin-gol-ahmadi
+
+### Mobin Hassani
+- **Role**: Lead Developer & System Architect
+- **Focus**: Full-stack application engineering, API security, mobile app development
+- **Official Email**: mobin@safipay.net
+- **Profile**: https://www.safipay.net/en/founder/mobin-hassani
+
+## 4. Product Offerings & Capabilities
+1. **Dedicated European IBAN Accounts**:
+   - Unique SEPA-eligible IBAN issued to every verified customer.
+   - Incoming and outgoing wire transfers settled in real time via SEPA Instant.
+2. **Multi-Currency Holding**:
+   - Native support for EUR, USD, GBP, PLN, SEK, NOK, RON, HUF, CZK, and DKK.
+   - Competitive FX spot exchange rates with zero hidden markups.
+3. **Instant Virtual Visa Cards**:
+   - Immediate generation for Apple Pay, Google Pay, SaaS tools, cloud subscriptions, and global online checkout.
+   - 3D Secure (3DS2) dynamic authentication for maximum fraud defense.
+4. **Physical Visa Debit Cards**:
+   - Worldwide POS payments and ATM cash withdrawals in 180+ countries.
+5. **Global eSIM Connectivity**:
+   - Digital roaming eSIM profiles deployable instantly across 160+ destinations.
+6. **Mobile Application**:
+   - Official Android Package: `net.safipay.app`
+   - Google Play Store URL: https://play.google.com/store/apps/details?id=net.safipay.app
+   - Features: Biometric login, card freezing, real-time transaction notifications, instant balance top-ups.
+
+## 5. Security & Regulatory Compliance
+- **Anti-Money Laundering (AML) / Counter-Terrorist Financing (CTF)**: Aligned with the Financial Action Task Force (FATF) 40 Recommendations and EU 5th/6th AML Directives.
+- **Payment Services**: Engineered to comply with PSD2 / PSD3 Open Banking and Strong Customer Authentication (SCA) requirements.
+- **Fund Safeguarding**: Customer balances held in segregated custodian accounts with regulated European credit institutions.
+- **Cryptographic Security**: End-to-end TLS 1.3 encryption, AES-256 for database storage, hardware security modules (HSM) for card cryptograms.
+
+## 6. Official Channels & Support
+- **Support Email**: contact@safipay.net
+- **General Inquiries**: info@safipay.net
+- **Legal & Compliance**: compliance@safipay.net
+- **Telephone / WhatsApp**: +44 7476 620282 | +1 934 203 2497
+- **Official Social Channels**:
+  - Facebook: https://www.facebook.com/share/16XvE4V4fF/ and https://www.facebook.com/share/1FDnCCnwJ4/
+  - Instagram: https://www.instagram.com/safipay_official and https://www.instagram.com/safipay2022
+  - LinkedIn: https://www.linkedin.com/company/safipay
+  - X (Twitter): https://x.com/safipay

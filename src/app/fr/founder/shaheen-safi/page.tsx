@@ -19,6 +19,30 @@ const TikTokIcon = ({ size = 18 }) => (
   </svg>
 );
 
+const XIcon = ({ size = 18 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
+    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+  </svg>
+);
+
+const WikidataIcon = ({ size = 18 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
+    <path d="M0 6h2.4v12H0zm3.6 0H6v12H3.6zm3.6 0h2.4v12H7.2zm3.6 0h2.4v12h-2.4zm3.6 0h2.4v12H14.4zm3.6 0h2.4v12H18zm3.6 0H24v12h-2.4z"/>
+  </svg>
+);
+
+const TedIcon = ({ size = 18 }) => (
+  <span className="font-black text-xs text-red-500 font-sans tracking-tight">TED</span>
+);
+
+const MediumIcon = ({ size = 18 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
+    <circle cx="6.5" cy="12" r="5" />
+    <ellipse cx="14.5" cy="12" rx="2.8" ry="4.8" />
+    <ellipse cx="20.5" cy="12" rx="1.2" ry="4.5" />
+  </svg>
+);
+
 // --- Composant d'Objets 3D Flottants ---
 const Floating3DObject = ({ children, x, y, translateZ, rotate }: any) => (
   <motion.div
@@ -50,14 +74,18 @@ export default function ShaheenSafiFullExpertBio() {
     mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
   };
 
-  // Liens Sociaux
+  // Liens vérifiés de Knowledge Graph et réseaux sociaux
   const mySocials = [
-    { icon: <Linkedin size={20} />, href: "https://www.linkedin.com/in/shaheen-safi-b73a30299" },
-    { icon: <Instagram size={20} />, href: "https://www.instagram.com/top_g_official1" },
-    { icon: <Facebook size={20} />, href: "https://www.facebook.com/share/1H1vuV1i9Z/" },
-    { icon: <TikTokIcon size={20} />, href: "https://www.tiktok.com/@safi_sahib6" },
-    { icon: <MessageCircle size={20} />, href: "https://Wa.me/+19342032497" },
-    { icon: <Mail size={20} />, href: "mailto:shaheen@safipay.net" },
+    { name: "Wikidata", icon: <WikidataIcon size={18} />, href: "https://www.wikidata.org/wiki/Q138427366", color: "hover:text-emerald-400" },
+    { name: "TED", icon: <TedIcon size={18} />, href: "https://www.ted.com/profiles/51476914", color: "hover:text-red-400" },
+    { name: "Medium", icon: <MediumIcon size={18} />, href: "https://medium.com/@shaheensafi09", color: "hover:text-white" },
+    { name: "X", icon: <XIcon size={18} />, href: "https://x.com/safi_sahib01", color: "hover:text-white" },
+    { name: "LinkedIn", icon: <Linkedin size={20} />, href: "https://www.linkedin.com/in/shaheen-safi-b73a30299", color: "hover:text-[#0A66C2]" },
+    { name: "Instagram", icon: <Instagram size={20} />, href: "https://www.instagram.com/top_g_official1", color: "hover:text-[#E4405F]" },
+    { name: "Facebook", icon: <Facebook size={20} />, href: "https://www.facebook.com/share/1H1vuV1i9Z/", color: "hover:text-[#1877F2]" },
+    { name: "TikTok", icon: <TikTokIcon size={20} />, href: "https://www.tiktok.com/@safi_sahib6", color: "hover:text-white" },
+    { name: "WhatsApp", icon: <MessageCircle size={20} />, href: "https://Wa.me/+19342032497", color: "hover:text-[#25D366]" },
+    { name: "Email", icon: <Mail size={20} />, href: "mailto:shaheen@safipay.net", color: "hover:text-amber-400" },
   ];
 
   return (
@@ -95,13 +123,15 @@ export default function ShaheenSafiFullExpertBio() {
             <p className="text-amber-500 font-bold tracking-[0.3em] text-xl mt-4 uppercase">Directeur et Fondateur de SafiPay | Expert IT</p>
             
             {/* Boutons de Réseaux Sociaux */}
-            <div className="flex justify-center gap-4 mt-8">
+            <div className="flex flex-wrap justify-center gap-3 mt-8 max-w-2xl">
               {mySocials.map((social, idx) => (
                 <Link 
                   key={idx} 
                   href={social.href} 
                   target="_blank"
-                  className="w-12 h-12 flex items-center justify-center rounded-2xl bg-white/5 border border-white/10 text-gray-400 hover:border-amber-500 hover:text-amber-500 transition-all duration-300 shadow-xl backdrop-blur-md"
+                  title={social.name}
+                  aria-label={social.name}
+                  className={`w-11 h-11 flex items-center justify-center rounded-2xl bg-white/5 border border-white/10 text-gray-400 hover:border-amber-500 ${social.color} transition-all duration-300 shadow-xl backdrop-blur-md`}
                 >
                   {social.icon}
                 </Link>
@@ -209,15 +239,19 @@ export default function ShaheenSafiFullExpertBio() {
           </div>
         </section>
 
-        {/* --- RÉALISATIONS --- */}
+        {/* --- DISTINCTIONS ET CITATIONS DU KNOWLEDGE GRAPH --- */}
         <section className="py-20 container mx-auto max-w-4xl px-6 text-center">
            <div className="bg-gradient-to-br from-amber-500/20 to-transparent p-12 rounded-[4rem] border border-amber-500/20">
               <Award className="text-amber-500 mx-auto mb-6" size={60} />
-              <h2 className="text-3xl font-black mb-6">Prix & Certifications</h2>
+              <h2 className="text-3xl font-black mb-6">Distinctions, Certifications & Citations Knowledge Graph</h2>
               <ul className="text-gray-300 space-y-4 text-lg text-left inline-block">
-                <li>• Certification internationale en analyse technique par l'**IFTA**</li>
-                <li>• Organisation de plus de 20 séminaires sur le business et le succès personnel</li>
-                <li>• Fondateur du système de traitement financier innovant **SafiPay**</li>
+                <li>• Certified Financial Technician (CFTe) de l'<a href="https://ifta.org" target="_blank" rel="noopener noreferrer" className="text-amber-400 underline hover:text-amber-300">International Federation of Technical Analysts (IFTA)</a></li>
+                <li>• Licence en informatique (Computer Science), <a href="https://www.itu.edu.tr" target="_blank" rel="noopener noreferrer" className="text-amber-400 underline hover:text-amber-300">Istanbul Technical University (ITU)</a></li>
+                <li>• Entité officielle d'autorité Wikidata : <a href="https://www.wikidata.org/wiki/Q138427366" target="_blank" rel="noopener noreferrer" className="text-amber-400 underline hover:text-amber-300">Q138427366</a></li>
+                <li>• Profil officiel TED & Conférencier : <a href="https://www.ted.com/profiles/51476914" target="_blank" rel="noopener noreferrer" className="text-amber-400 underline hover:text-amber-300">TED.com/profiles/51476914</a></li>
+                <li>• Article éditorial Medium : <a href="https://medium.com/@safipro011/the-vision-of-an-entrepreneur-who-is-shaheen-safi-7a2229cb4fbd" target="_blank" rel="noopener noreferrer" className="text-amber-400 underline hover:text-amber-300">The Vision of an Entrepreneur: Who is Shaheen Safi?</a></li>
+                <li>• Fondateur et Architecte Visionnaire de <a href="https://www.safipay.net" className="text-amber-400 underline hover:text-amber-300">SafiPay</a> sous <a href="https://safiinternationalcapitalltd.site" target="_blank" rel="noopener noreferrer" className="text-amber-400 underline hover:text-amber-300">Safi International Capital LTD</a> (Royaume-Uni CRN : 17063286)</li>
+                <li>• Organisateur de plus de 20 séminaires spécialisés sur les FinTech, l'innovation et les systèmes d'information</li>
               </ul>
            </div>
         </section>

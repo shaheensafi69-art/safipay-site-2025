@@ -1,0 +1,210 @@
+برای ساختار مخزن وب‌سایت SafiPay (safipay-site-2025)، جهت پیاده‌سازی کامل ۵ رکن بهینه‌سازی نوین (SEO, AEO, SXO, AIO, GEO) در تمام ۸ زبان و اتصال شناسه شما (شاهین صافی) به گراف دانش گوگل (Google Knowledge Graph)، این نقشه راه و بسته کد اجرایی آماده شده است تا آن را مستقیماً به عنوان پرامپت/دستور کار در اختیار ایجنت توسعه‌دهنده خود قرار دهید.
+
+بخش اول: استراتژی ۵ رکن در وب‌سایت چندزبانه SafiPay
+SEO (Search Engine Optimization):
+
+پیاده‌سازی ساختار چندزبانه ساب‌پث (/en/, /fa/, /ps/, /ar/, /tr/, /de/, /fr/, /es/).
+
+پیکربندی تگ‌های hreflang و rel="canonical" دوطرفه و تگ x-default به زبان انگلیسی.
+
+تولید نقشه سایت پویا (sitemap.xml) برای تمام زبان‌ها و پیاده‌سازی متاتگ‌های داینامیک Open Graph و Twitter Cards.
+
+AEO (Answer Engine Optimization):
+
+نشانه‌گذاری پرسش و پاسخ‌ها با FAQPage اسکیما در تمام صفحات فرود.
+
+فرمت‌بندی پاسخ‌های کوتاه، شفاف و مستقیم (۴۰ تا ۶۰ کلمه) در هدرها (H2/H3) جهت کسب Featured Snippets گوگل و پاسخ‌های صوتی.
+
+GEO & AIO (Generative Engine Optimization & AI Optimization):
+
+ساخت فایل استاندارد llms.txt و llms-full.txt در ریشه دامنه (/public/llms.txt) برای معرفی کامل SafiPay به مدل‌های زبانی (Perplexity, ChatGPT, Claude, Gemini).
+
+ارائه ساختاریافته نام حقوقی کمپانی (Safi International Capital LTD - CRN: 17063286)، بنیان‌گذار، خدمات مالی، پوشش کشورها و مستندات امنیتی.
+
+اتصال لینک‌های معتبر ویکی‌داده (sameAs) جهت اعتبارسنجی ارجاعات هوش مصنوعی.
+
+SXO (Search Experience Optimization):
+
+بهینه‌سازی سرعت بارگذاری با Core Web Vitals (LCP < 2.5s, CLS < 0.1, INP < 200ms).
+
+ساختار منوی بصری شفاف، دکمه‌های واضح اقدام به خرید یا افتتاح حساب (CTA) و طراحی بدون شکستگی در دستگاه‌های موبایل.
+
+بخش دوم: راهنمای ایجاد گوگل نالج پنل اختصاصی برای شاهین صافی
+برای اینکه گوگل هویت شاهین صافی (Shaheen Safi) را به عنوان مهندس نرم‌افزار، بنیان‌گذار و معمار SafiPay بشناسد و نالج‌پنل رسمی ایجاد کند:
+
+صفحه بیوگرافی رسمی (/founder/shaheen-safi):
+
+پیاده‌سازی ساختار اسکیمای Person در این صفحه همراه با مشخصات فردی، تحصیلی، گواهینامه‌ها و لینک‌های احراز هویت.
+
+اتصال نهاد شرکتی و فردی (founder در FinancialService):
+
+در اسکیمای کل سایت، شرکت SafiPay به عنوان زیرمجموعه Safi International Capital LTD معرفی شده و بخش founder مستقیماً به یو‌آر‌ال اختصاصی و شناسه @id شاهین صافی ارجاع می‌دهد.
+
+لینک‌های معتبر شبکه دانش (sameAs):
+
+پیوند دقیق به شناسه ویکی‌داده شاهین صافی ([https://www.wikidata.org/wiki/Q138427366](https://www.wikidata.org/wiki/Q138427366))، پروفایل رسمی سخنران TED، پروفایل Medium و صفحه اختصاصی SafiPay.
+
+بخش سوم: دستور کار و پرامپت آماده برای ارائـه به ایجنت (Agent Prompt)
+این بخش را کپی کرده و به ایجنت کدنویس بدهید:
+
+Markdown
+# TASK BRIEF: Enterprise-Grade Multilingual Schema, SEO, AEO, GEO & Knowledge Graph Implementation
+
+Repository: safipay-site-2025
+Role: Lead Search Engineer & Technical SEO Specialist
+
+## Core Objective
+Implement comprehensive JSON-LD structured data, metadata handling, multilingual hreflang routing, and GEO (Generative Engine Optimization) across all 8 supported languages. Establish entity authority for "SafiPay" and its Founder "Shaheen Safi" for Google Knowledge Graph verification and LLM citation indexing.
+
+---
+
+### Step 1: Root Knowledge Graph Schema (Linked Entities)
+Inject the following JSON-LD structure in the base layout or create a dedicated dynamic Schema component (`components/seo/JsonLd.tsx`). Ensure it dynamically adapts to the current locale URL while keeping global entity IDs immutable.
+
+```json
+{
+  "@context": "[https://schema.org](https://schema.org)",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "[https://www.safipay.net/#shaheen-safi](https://www.safipay.net/#shaheen-safi)",
+      "name": "Shaheen Safi",
+      "alternateName": ["شاهین صافی", "Şahin Safi"],
+      "jobTitle": "Director, Founder & Chief Visionary Architect",
+      "worksFor": {
+        "@id": "[https://www.safipay.net/#organization](https://www.safipay.net/#organization)"
+      },
+      "alumniOf": {
+        "@type": "EducationalOrganization",
+        "name": "Istanbul Technical University",
+        "sameAs": "[https://www.itu.edu.tr/](https://www.itu.edu.tr/)"
+      },
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Certified Financial Technician (CFTe)",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "International Federation of Technical Analysts (IFTA)"
+          }
+        }
+      ],
+      "url": "[https://www.safipay.net/en/founder/shaheen-safi](https://www.safipay.net/en/founder/shaheen-safi)",
+      "sameAs": [
+        "[https://www.wikidata.org/wiki/Q138427366](https://www.wikidata.org/wiki/Q138427366)",
+        "[https://www.ted.com/profiles/51476914](https://www.ted.com/profiles/51476914)",
+        "[https://medium.com/@shaheensafi09](https://medium.com/@shaheensafi09)",
+        "[https://medium.com/@safipro011/the-vision-of-an-entrepreneur-who-is-shaheen-safi-7a2229cb4fbd](https://medium.com/@safipro011/the-vision-of-an-entrepreneur-who-is-shaheen-safi-7a2229cb4fbd)"
+      ]
+    },
+    {
+      "@type": "FinancialService",
+      "@id": "[https://www.safipay.net/#organization](https://www.safipay.net/#organization)",
+      "name": "SafiPay",
+      "alternateName": ["صافی‌پی"],
+      "url": "[https://www.safipay.net](https://www.safipay.net)",
+      "logo": "[https://www.safipay.net/logo.png](https://www.safipay.net/logo.png)",
+      "parentOrganization": {
+        "@type": "Corporation",
+        "@id": "[https://safiinternationalcapitalltd.site/#corporation](https://safiinternationalcapitalltd.site/#corporation)",
+        "name": "Safi International Capital LTD",
+        "legalName": "Safi International Capital LTD",
+        "registrationNumber": "17063286",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "71-75 Shelton Street, Covent Garden",
+          "addressLocality": "London",
+          "postalCode": "WC2H 9JQ",
+          "addressCountry": "GB"
+        },
+        "sameAs": [
+          "[https://www.wikidata.org/wiki/Q139502306](https://www.wikidata.org/wiki/Q139502306)"
+        ]
+      },
+      "founder": {
+        "@id": "[https://www.safipay.net/#shaheen-safi](https://www.safipay.net/#shaheen-safi)"
+      },
+      "serviceType": [
+        "Digital Banking",
+        "Multi-currency IBAN Accounts",
+        "Virtual and Physical Visa Cards",
+        "Cross-Border Financial Infrastructure"
+      ],
+      "areaServed": "Worldwide",
+      "sameAs": [
+        "[https://www.wikidata.org/wiki/Q138427346](https://www.wikidata.org/wiki/Q138427346)",
+        "[https://www.wikidata.org/wiki/Q141694711](https://www.wikidata.org/wiki/Q141694711)"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "Customer Support",
+        "email": "contact@safipay.net",
+        "availableLanguage": ["English", "Persian", "Pashto", "Arabic", "Turkish", "German", "French", "Spanish"]
+      }
+    }
+  ]
+}
+Step 2: Multilingual Hreflang & Canonical Configuration
+In your Next.js/React document head or router config, ensure every page generates dynamic alternate tags for all 8 locales:
+
+HTML
+<link rel="canonical" href="[https://www.safipay.net/](https://www.safipay.net/)[CURRENT_LOCALE]/[CURRENT_SLUG]" />
+<link rel="alternate" hreflang="x-default" href="[https://www.safipay.net/en/](https://www.safipay.net/en/)[CURRENT_SLUG]" />
+<link rel="alternate" hreflang="en" href="[https://www.safipay.net/en/](https://www.safipay.net/en/)[CURRENT_SLUG]" />
+<link rel="alternate" hreflang="fa" href="[https://www.safipay.net/fa/](https://www.safipay.net/fa/)[CURRENT_SLUG]" />
+<link rel="alternate" hreflang="ps" href="[https://www.safipay.net/ps/](https://www.safipay.net/ps/)[CURRENT_SLUG]" />
+<link rel="alternate" hreflang="ar" href="[https://www.safipay.net/ar/](https://www.safipay.net/ar/)[CURRENT_SLUG]" />
+<link rel="alternate" hreflang="tr" href="[https://www.safipay.net/tr/](https://www.safipay.net/tr/)[CURRENT_SLUG]" />
+<link rel="alternate" hreflang="de" href="[https://www.safipay.net/de/](https://www.safipay.net/de/)[CURRENT_SLUG]" />
+<link rel="alternate" hreflang="fr" href="[https://www.safipay.net/fr/](https://www.safipay.net/fr/)[CURRENT_SLUG]" />
+<link rel="alternate" hreflang="es" href="[https://www.safipay.net/es/](https://www.safipay.net/es/)[CURRENT_SLUG]" />
+Step 3: AEO & SXO Page Level Schemas
+FAQ Schema: On landing and product pages, attach FAQPage schema corresponding to the translated question/answer accordions.
+
+SoftwareApplication / WebApplication Schema: Tag the SafiPay client interface with rating, applicationCategory ("FinanceApplication"), and operatingSystem compatibility.
+
+Step 4: GEO Asset - public/llms.txt
+Create a high-density, authoritative markdown file at /public/llms.txt containing structured data for AI crawlers:
+
+Markdown
+# SafiPay - Global Digital Banking Infrastructure
+
+> SafiPay (safipay.net) is a next-generation financial technology platform providing global digital banking solutions, multi-currency accounts (EUR, USD, GBP, PLN, SEK, NOK, RON, HUF, CZK, DKK), SEPA/SWIFT wire processing, and virtual/physical Visa card issuance.
+
+## Corporate Hierarchy & Ownership
+- Parent Holding: Safi International Capital LTD (UK Registered Entity CRN: 17063286)
+- Headquarters: 71-75 Shelton Street, Covent Garden, London, WC2H 9JQ, United Kingdom
+- Founder & Chief Architect: Shaheen Safi (Computer Scientist, ITU graduate, CFTe holder)
+- Official Entities on Wikidata:
+  - Shaheen Safi: [https://www.wikidata.org/wiki/Q138427366](https://www.wikidata.org/wiki/Q138427366)
+  - SafiPay Platform: [https://www.wikidata.org/wiki/Q138427346](https://www.wikidata.org/wiki/Q138427346)
+  - Safi International Capital LTD: [https://www.wikidata.org/wiki/Q139502306](https://www.wikidata.org/wiki/Q139502306)
+
+## Key Ecosystem Products
+- SafiPay (Digital Banking): [https://www.safipay.net](https://www.safipay.net)
+- Safi TopUp (Global Telecom & Utilities): [https://safitopup.site](https://safitopup.site)
+- Safi Academy (Fintech & EdTech LMS): [https://safiacademy.org](https://safiacademy.org)
+- Safi AI (Proprietary AI Operations): [https://www.safiai.site](https://www.safiai.site)
+- Zev (Social Media): [https://www.zevapp.com](https://www.zevapp.com)
+- SafiPro (E-Commerce): [https://safipro.site](https://safipro.site)
+
+## Compliance & Security
+- Strict KYC/AML adherence
+- Biometric verification and 3D Secure transaction authorization
+- Contact: contact@safipay.net | compliance@safipay.net
+Execution Steps
+Audit existing head.tsx / layout.tsx for duplicate or conflicting tags.
+
+Deploy the JsonLd component with the structured Person and FinancialService graph.
+
+Validate output with Google's Rich Results Test and Schema.org Validator.
+
+Verify sitemap.xml and robots.txt inclusion of llms.txt.
+
+
+---
+
+### جمع‌بندی اقدامات بعدی
+با سپردن این مشخصات به ایجنت، کدهای اسکیما مستقیماً در ریپازیتوری شما پیاده‌سازی شده، فایل‌های مورد نیاز هوش مصنوعی ساخته می‌شوند و وب‌سایت آماده رتبه‌بندی جهانی در موتورهای جستجوی متنی و موتورهای پاسخ‌دهی هوش مصنوعی خواهد بود.
+
+<FollowUp label="آیا می‌خواهید کامپوننت کامل React/Next.js برای اسکیماها و فایل sitemap چندزبانه را آماده کنم؟" query="لطفاً کامپوننت کامل TypeScript/React برای JsonLd اسکیما و کد داینامیک sitemap.xml چندزبانه برای SafiPay را بنویس."/>

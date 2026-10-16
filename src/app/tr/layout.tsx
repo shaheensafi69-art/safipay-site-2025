@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 
+import { buildPageAlternates } from '@/lib/seo';
+
 export const metadata: Metadata = {
   title: {
     default: 'SafiPay — Küresel Dijital Bankacılık | Avrupa IBAN ve Sanal Visa Kartı',
@@ -7,9 +9,7 @@ export const metadata: Metadata = {
   },
   description: 'SafiPay; dünya çapında modern uluslararası dijital bankacılık sistemi. Anında Avrupa IBAN hesabı, sanal Visa kartı, küresel eSIM ve SEPA transferleri.',
   keywords: ['SafiPay', 'Dijital Bankacılık', 'Avrupa IBAN', 'Sanal Visa Kartı', 'SEPA Transfer', 'Shaheen Safi', 'FinTech'],
-  alternates: {
-    canonical: 'https://www.safipay.net/tr',
-  },
+  alternates: buildPageAlternates('tr'),
   openGraph: {
     title: 'SafiPay — Küresel Dijital Bankacılık Sistemi',
     description: 'Dünya çapında modern uluslararası dijital bankacılık sistemi.',

@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 
+import { buildPageAlternates } from '@/lib/seo';
+
 export const metadata: Metadata = {
   title: {
     default: 'صفي باي - النظام المصرفي الرقمي العالمي | حسابات آيبان وبطاقات فيزا الأوروبية',
@@ -7,9 +9,7 @@ export const metadata: Metadata = {
   },
   description: 'صفي باي؛ المنظومة المصرفية الرقمية الأوروبية الرائدة عالمياً. إصدار فوري لحسابات IBAN، بطاقات فيزا الافتراضية، شرائح eSIM العالمية والتحويلات الفورية SEPA.',
   keywords: ['صفي باي', 'SafiPay', 'بنك رقمي أوروبي', 'بطاقة فيزا افتراضية', 'حساب آيبان أوروبي', 'شاهين صافي', 'تحويلات SEPA'],
-  alternates: {
-    canonical: 'https://www.safipay.net/ar',
-  },
+  alternates: buildPageAlternates('ar'),
   openGraph: {
     title: 'صفي باي - النظام المصرفي الرقمي العالمي',
     description: 'المنظومة المصرفية الرقمية الأوروبية الرائدة عالمياً.',

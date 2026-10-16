@@ -49,11 +49,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   for (const locale of locales) {
     for (const route of staticRoutes) {
+      const languageAlternates: Record<string, string> = {
+        'x-default': `${baseUrl}/en${route.path}`,
+      };
+      for (const loc of locales) {
+        languageAlternates[loc] = `${baseUrl}/${loc}${route.path}`;
+      }
+
       entries.push({
         url: `${baseUrl}/${locale}${route.path}`,
         lastModified: now,
         changeFrequency: route.changeFrequency,
         priority: route.priority,
+        alternates: {
+          languages: languageAlternates,
+        },
       });
     }
   }
