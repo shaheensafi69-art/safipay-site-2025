@@ -19,6 +19,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { createClientSideSupabase } from '@/lib/supabase';
 import FlagCircle from '@/components/FlagCircle';
 
+const WEB_APP_LOGIN_URL = 'https://web.safipay.net/#/auth/login';
+const WEB_APP_REGISTER_URL = 'https://web.safipay.net/#/auth/register';
+
 const languages = [
   { code: 'fa', label: 'فارسی', flag: '🇦🇫' },
   { code: 'ps', label: 'پښتو', flag: '🇦🇫' },
@@ -97,6 +100,26 @@ export default function Header() {
       tr: 'GİRİŞ / KAYIT',
       ar: 'تسجيل الدخول / اشتراک',
       ru: 'ВХОД / РЕГИСТРАЦИЯ',
+    },
+    login: {
+      fa: 'ورود',
+      ps: 'ننووتل',
+      en: 'LOG IN',
+      fr: 'CONNEXION',
+      de: 'ANMELDEN',
+      tr: 'GİRİŞ YAP',
+      ar: 'تسجيل الدخول',
+      ru: 'ВОЙТИ',
+    },
+    signup: {
+      fa: 'ثبت‌نام',
+      ps: 'نوم لیکنه',
+      en: 'SIGN UP',
+      fr: "S'INSCRIRE",
+      de: 'REGISTRIEREN',
+      tr: 'KAYIT OL',
+      ar: 'إنشاء حساب',
+      ru: 'РЕГИСТРАЦИЯ',
     },
     dashboard: {
       fa: 'داشبورد',
@@ -286,13 +309,21 @@ export default function Header() {
                 </AnimatePresence>
               </div>
             ) : (
-              <Link
-                href={`/${currentLang}/user/login`}
-                className="flex items-center gap-2 rounded-full border border-amber-500/25 bg-white px-4 py-2.5 text-[11px] font-black uppercase tracking-[0.16em] text-black transition-all hover:bg-amber-500"
-              >
-                <UserCircle2 size={15} />
-                {translations.auth[currentLang]}
-              </Link>
+              <div className="flex items-center gap-2">
+                <a
+                  href={WEB_APP_LOGIN_URL}
+                  className="flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-[11px] font-black uppercase tracking-[0.14em] text-white transition-all hover:border-amber-500/40 hover:bg-amber-500/10"
+                >
+                  {translations.login[currentLang] || translations.login.en}
+                </a>
+                <a
+                  href={WEB_APP_REGISTER_URL}
+                  className="flex items-center gap-1.5 whitespace-nowrap rounded-full border border-amber-500/25 bg-white px-4 py-2.5 text-[11px] font-black uppercase tracking-[0.14em] text-black transition-all hover:bg-amber-500"
+                >
+                  <UserCircle2 size={15} />
+                  {translations.signup[currentLang] || translations.signup.en}
+                </a>
+              </div>
             )}
           </div>
 
@@ -343,17 +374,27 @@ export default function Header() {
                   <div className="mb-3 text-[10px] font-black uppercase tracking-[0.24em] text-amber-400">
                     Account Access
                   </div>
-                  <Link
-                    href={`/${currentLang}/user/login`}
-                    onClick={() => setIsMobileOpen(false)}
-                    className="flex min-h-[56px] items-center justify-between rounded-[1.1rem] border border-white/10 bg-white px-4 py-4 text-sm font-black uppercase tracking-[0.14em] text-black"
-                  >
-                    <span className="flex items-center gap-3">
-                      <UserCircle2 size={18} />
-                      {translations.auth[currentLang]}
-                    </span>
-                    <ArrowUpRight size={16} />
-                  </Link>
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <a
+                      href={WEB_APP_LOGIN_URL}
+                      onClick={() => setIsMobileOpen(false)}
+                      className="flex min-h-[52px] items-center justify-between rounded-[1.1rem] border border-white/15 bg-white/[0.05] px-4 py-3 text-xs font-black uppercase tracking-[0.12em] text-white transition-colors hover:border-amber-500/40"
+                    >
+                      <span>{translations.login[currentLang] || translations.login.en}</span>
+                      <ArrowUpRight size={15} className="text-amber-400" />
+                    </a>
+                    <a
+                      href={WEB_APP_REGISTER_URL}
+                      onClick={() => setIsMobileOpen(false)}
+                      className="flex min-h-[52px] items-center justify-between rounded-[1.1rem] border border-white/10 bg-white px-4 py-3 text-xs font-black uppercase tracking-[0.12em] text-black transition-colors hover:bg-amber-400"
+                    >
+                      <span className="flex items-center gap-2">
+                        <UserCircle2 size={16} />
+                        {translations.signup[currentLang] || translations.signup.en}
+                      </span>
+                      <ArrowUpRight size={15} />
+                    </a>
+                  </div>
                 </div>
               ) : (
                 <div className="mb-5 rounded-[1.5rem] border border-amber-500/15 bg-gradient-to-br from-amber-500/10 to-white/[0.03] p-4 shadow-[0_0_30px_rgba(245,158,11,0.08)]">

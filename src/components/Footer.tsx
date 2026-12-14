@@ -438,8 +438,8 @@ export default function Footer() {
                   <MapPin size={16} className="text-amber-500" />
                   Global Hub • Istanbul • Paris • Dubai
                 </div>
-                <Link
-                  href={`/${currentLang}/user/login`}
+                <a
+                  href="https://web.safipay.net/#/auth/login"
                   className="group flex items-center justify-between rounded-2xl border border-amber-500/20 bg-amber-500/10 px-4 py-3 text-sm font-bold text-amber-400 transition-all hover:border-amber-500/40 hover:bg-amber-500/15 hover:text-white"
                 >
                   <span className="flex items-center gap-2">
@@ -447,7 +447,7 @@ export default function Footer() {
                     {content.authText}
                   </span>
                   <ArrowUpRight size={16} className={`transition-transform ${isRtl ? 'group-hover:-translate-x-1' : 'group-hover:translate-x-1'}`} />
-                </Link>
+                </a>
               </div>
             </div>
           </div>
