@@ -4,8 +4,13 @@ import { NextResponse, type NextRequest } from 'next/server'
 const locales = ['fa', 'en', 'ps', 'fr', 'de', 'tr', 'ar', 'ru'];
 const defaultLocale = 'en';
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  if (pathname === "/") {
+    const url = request.nextUrl.clone();
+    url.pathname = "/en";
+    return NextResponse.redirect(url);
+  }
 
   // ۱. نادیده گرفتن فایل‌های سیستمی و تصاویر
   if (
