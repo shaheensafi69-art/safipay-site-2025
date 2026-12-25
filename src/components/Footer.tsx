@@ -639,6 +639,33 @@ export default function Footer() {
           </div>
         </div>
 
+        <div className="border-t border-white/5 py-6">
+          <div className="text-[10px] font-black uppercase tracking-[0.25em] text-amber-400/90 mb-3 text-center md:text-start">
+            {isRtl ? 'دپارتمان‌های رسمی و استاندارد بانکداری اروپا' : 'SafiPay Corporate Departments & European Banking Charters'}
+          </div>
+          <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 text-[11px] font-bold text-gray-400">
+            {[
+              { slug: 'compliance', label: isRtl ? 'انطباق (Compliance)' : 'Compliance' },
+              { slug: 'contact', label: isRtl ? 'تماس شرکتی' : 'Contact' },
+              { slug: 'information', label: isRtl ? 'اطلاعات عمومی' : 'Information' },
+              { slug: 'legal', label: isRtl ? 'مرکز حقوقی (Legal)' : 'Legal Center' },
+              { slug: 'communications', label: isRtl ? 'ارتباطات خودکار' : 'Communications' },
+              { slug: 'onboarding', label: isRtl ? 'پذیرش مشتریان' : 'Onboarding' },
+              { slug: 'support', label: isRtl ? 'پشتیبانی مشتریان' : 'Support' },
+              { slug: 'finance', label: isRtl ? 'امور مالی (Finance)' : 'Finance' },
+              { slug: 'security', label: isRtl ? 'امنیت سایبری (Security)' : 'Security' },
+            ].map((d) => (
+              <Link
+                key={d.slug}
+                href={`/${currentLang}/${d.slug}`}
+                className="rounded-lg border border-white/10 bg-white/[0.02] px-3 py-1.5 hover:border-amber-400/50 hover:text-amber-300 transition-colors"
+              >
+                {d.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+
         <div className="flex flex-col gap-6 border-t border-white/5 pt-10 md:flex-row md:items-center md:justify-between">
           <div className="text-center md:text-start">
             <p className="mb-2 text-[9px] font-bold uppercase tracking-[0.45em] text-gray-600">
