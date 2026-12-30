@@ -86,6 +86,7 @@ export default function Footer() {
         { name: 'مجتبی رحمانی', href: `/fa/founder/mujtaba-rahmani` },
         { name: 'شیرین گل احمدی', href: `/fa/founder/shirin-gol-ahmadi` },
         { name: 'مبین حسنی', href: `/fa/founder/mobin-hassani` },
+        { name: 'فیصل سالم', href: `/fa/founder/faisal-salem` },
         { name: 'اپلیکیشن صافی‌پی (گوگل پلی)', href: `/fa/app` },
       ],
     },
@@ -115,6 +116,7 @@ export default function Footer() {
         { name: 'مجتبی رحماني', href: `/ps/founder/mujtaba-rahmani` },
         { name: 'شیرین ګل احمدي', href: `/ps/founder/shirin-gol-ahmadi` },
         { name: 'مبین حسني', href: `/ps/founder/mobin-hassani` },
+        { name: 'فیصل سالم', href: `/ps/founder/faisal-salem` },
         { name: 'صافي پي اپلیکیشن (ګوګل پلی)', href: `/ps/app` },
       ],
     },
@@ -144,6 +146,7 @@ export default function Footer() {
         { name: 'Mujtaba Rahmani', href: `/en/founder/mujtaba-rahmani` },
         { name: 'Shirin Gol Ahmadi', href: `/en/founder/shirin-gol-ahmadi` },
         { name: 'Mobin Hassani', href: `/en/founder/mobin-hassani` },
+        { name: 'Faisal Salem', href: `/en/founder/faisal-salem` },
         { name: 'SafiPay App (Google Play)', href: `/en/app` },
       ],
     },
@@ -173,6 +176,7 @@ export default function Footer() {
         { name: 'Mujtaba Rahmani', href: `/de/founder/mujtaba-rahmani` },
         { name: 'Shirin Gol Ahmadi', href: `/de/founder/shirin-gol-ahmadi` },
         { name: 'Mobin Hassani', href: `/de/founder/mobin-hassani` },
+        { name: 'Faisal Salem', href: `/de/founder/faisal-salem` },
       ],
     },
     ru: {
@@ -201,6 +205,7 @@ export default function Footer() {
         { name: 'Муджтаба Рахмани', href: `/ru/founder/mujtaba-rahmani` },
         { name: 'Ширин Голь Ахмади', href: `/ru/founder/shirin-gol-ahmadi` },
         { name: 'Мобин Хассани', href: `/ru/founder/mobin-hassani` },
+        { name: 'Фейсал Салем', href: `/ru/founder/faisal-salem` },
       ],
     },
     tr: {
@@ -229,6 +234,7 @@ export default function Footer() {
         { name: 'Mujtaba Rahmani', href: `/tr/founder/mujtaba-rahmani` },
         { name: 'Shirin Gol Ahmadi', href: `/tr/founder/shirin-gol-ahmadi` },
         { name: 'Mobin Hassani', href: `/tr/founder/mobin-hassani` },
+        { name: 'Faisal Salem', href: `/tr/founder/faisal-salem` },
       ],
     },
     fr: {
@@ -257,6 +263,7 @@ export default function Footer() {
         { name: 'Mujtaba Rahmani', href: `/fr/founder/mujtaba-rahmani` },
         { name: 'Shirin Gol Ahmadi', href: `/fr/founder/shirin-gol-ahmadi` },
         { name: 'Mobin Hassani', href: `/fr/founder/mobin-hassani` },
+        { name: 'Faisal Salem', href: `/fr/founder/faisal-salem` },
       ],
     },
     ar: {
@@ -285,6 +292,7 @@ export default function Footer() {
         { name: 'مجتبى رحماني', href: `/ar/founder/mujtaba-rahmani` },
         { name: 'شيرين جول أحمدي', href: `/ar/founder/shirin-gol-ahmadi` },
         { name: 'مبين حسني', href: `/ar/founder/mobin-hassani` },
+        { name: 'فيصل سالم', href: `/ar/founder/faisal-salem` },
       ],
     },
   };
@@ -363,6 +371,16 @@ export default function Footer() {
         { href: 'https://github.com', icon: <Github size={16} />, hover: 'hover:text-cyan-400' },
         { href: 'https://linkedin.com', icon: <Linkedin size={16} />, hover: 'hover:text-[#0A66C2]' },
         { href: 'mailto:mobin@safipay.net', icon: <Mail size={14} />, hover: 'hover:text-cyan-400' },
+      ],
+    },
+    {
+      name: 'FAISAL SALEM',
+      role: 'Head of Legal Affairs & Legal Counsel',
+      image: '/faisal-salem.webp',
+      href: `/${currentLang}/founder/faisal-salem`,
+      accent: 'from-violet-500/25 to-transparent',
+      socials: [
+        { href: 'mailto:legal@safipay.net', icon: <Mail size={14} />, hover: 'hover:text-violet-400' },
       ],
     },
   ];
@@ -636,6 +654,33 @@ export default function Footer() {
               </div>
               <ArrowUpRight size={18} className={`shrink-0 text-amber-400 transition-transform ${isRtl ? 'group-hover:-translate-x-1' : 'group-hover:translate-x-1'} group-hover:-translate-y-1`} />
             </a>
+          </div>
+        </div>
+
+        <div className="border-t border-white/5 py-6">
+          <div className="text-[10px] font-black uppercase tracking-[0.25em] text-amber-400/90 mb-3 text-center md:text-start">
+            {isRtl ? 'دپارتمان‌های رسمی و استاندارد بانکداری اروپا' : 'SafiPay Corporate Departments & European Banking Charters'}
+          </div>
+          <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 text-[11px] font-bold text-gray-400">
+            {[
+              { slug: 'compliance', label: isRtl ? 'انطباق (Compliance)' : 'Compliance' },
+              { slug: 'contact', label: isRtl ? 'تماس شرکتی' : 'Contact' },
+              { slug: 'information', label: isRtl ? 'اطلاعات عمومی' : 'Information' },
+              { slug: 'legal', label: isRtl ? 'مرکز حقوقی (Legal)' : 'Legal Center' },
+              { slug: 'communications', label: isRtl ? 'ارتباطات خودکار' : 'Communications' },
+              { slug: 'onboarding', label: isRtl ? 'پذیرش مشتریان' : 'Onboarding' },
+              { slug: 'support', label: isRtl ? 'پشتیبانی مشتریان' : 'Support' },
+              { slug: 'finance', label: isRtl ? 'امور مالی (Finance)' : 'Finance' },
+              { slug: 'security', label: isRtl ? 'امنیت سایبری (Security)' : 'Security' },
+            ].map((d) => (
+              <Link
+                key={d.slug}
+                href={`/${currentLang}/${d.slug}`}
+                className="rounded-lg border border-white/10 bg-white/[0.02] px-3 py-1.5 hover:border-amber-400/50 hover:text-amber-300 transition-colors"
+              >
+                {d.label}
+              </Link>
+            ))}
           </div>
         </div>
 

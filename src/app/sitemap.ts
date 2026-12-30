@@ -10,6 +10,14 @@ const staticRoutes = [
   { path: '/app', changeFrequency: 'weekly' as const, priority: 0.9 },
   { path: '/privacy', changeFrequency: 'yearly' as const, priority: 0.6 },
   { path: '/terms', changeFrequency: 'yearly' as const, priority: 0.6 },
+  { path: '/compliance', changeFrequency: 'monthly' as const, priority: 0.8 },
+  { path: '/information', changeFrequency: 'monthly' as const, priority: 0.8 },
+  { path: '/legal', changeFrequency: 'monthly' as const, priority: 0.8 },
+  { path: '/communications', changeFrequency: 'monthly' as const, priority: 0.75 },
+  { path: '/onboarding', changeFrequency: 'monthly' as const, priority: 0.8 },
+  { path: '/support', changeFrequency: 'monthly' as const, priority: 0.85 },
+  { path: '/finance', changeFrequency: 'monthly' as const, priority: 0.8 },
+  { path: '/security', changeFrequency: 'monthly' as const, priority: 0.85 },
   { path: '/blog', changeFrequency: 'daily' as const, priority: 0.95 },
   // Blog articles
   { path: '/blog/safipay-system-security', changeFrequency: 'weekly' as const, priority: 0.9 },
@@ -31,6 +39,7 @@ const staticRoutes = [
   { path: '/founder/mujtaba-rahmani', changeFrequency: 'monthly' as const, priority: 0.9 },
   { path: '/founder/shirin-gol-ahmadi', changeFrequency: 'monthly' as const, priority: 0.9 },
   { path: '/founder/mobin-hassani', changeFrequency: 'monthly' as const, priority: 0.9 },
+  { path: '/founder/faisal-salem', changeFrequency: 'monthly' as const, priority: 0.9 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

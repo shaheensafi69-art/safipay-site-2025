@@ -167,39 +167,39 @@ export default function Header() {
       dir={isRtl ? 'rtl' : 'ltr'}
       className={`fixed inset-x-0 top-0 z-[100] transition-all duration-500 ${scrolled ? 'py-3' : 'py-5'}`}
     >
-      <div className="container mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div
-          className={`relative mx-auto flex items-center justify-between rounded-[1.6rem] border transition-all duration-500 ${
+          className={`relative mx-auto flex items-center justify-between gap-3 rounded-[1.5rem] border transition-all duration-500 ${
             scrolled
               ? 'border-amber-500/20 bg-black/75 shadow-[0_10px_40px_rgba(0,0,0,0.35)] backdrop-blur-2xl'
               : 'border-white/10 bg-black/30 backdrop-blur-xl'
-          } px-4 sm:px-5 lg:px-6 py-3`}
+          } px-4 sm:px-5 py-2.5`}
         >
-          <div className="absolute inset-0 rounded-[1.6rem] bg-[linear-gradient(135deg,rgba(245,158,11,0.10),transparent_35%,transparent_65%,rgba(245,158,11,0.05))]" />
+          <div className="absolute inset-0 rounded-[1.5rem] bg-[linear-gradient(135deg,rgba(245,158,11,0.10),transparent_35%,transparent_65%,rgba(245,158,11,0.05))]" />
           <div className="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-amber-500/35 to-transparent" />
 
-          <Link href={`/${currentLang}`} className="relative z-[110] flex min-w-0 items-center gap-3 group">
-            <div className="relative h-10 w-10 overflow-hidden rounded-xl border border-white/10 bg-white/5 transition-transform duration-500 group-hover:scale-105 group-hover:rotate-3">
+          <Link href={`/${currentLang}`} className="relative z-[110] flex shrink-0 items-center gap-2.5 group">
+            <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-white/5 transition-transform duration-500 group-hover:scale-105 group-hover:rotate-3">
               <Image src="/logo.png" alt="SafiPay" fill className="object-contain p-1.5" priority />
             </div>
             <div className="min-w-0">
-              <span className="block truncate text-lg sm:text-xl font-black tracking-tighter text-white transition-colors group-hover:text-amber-400 uppercase">
+              <span className="block whitespace-nowrap text-base sm:text-lg font-black leading-tight tracking-tighter text-white transition-colors group-hover:text-amber-400 uppercase">
                 SAFIPAY
               </span>
-              <span className="hidden sm:block text-[10px] uppercase tracking-[0.28em] text-gray-500">
+              <span className="hidden sm:block whitespace-nowrap text-[9px] uppercase tracking-[0.22em] text-gray-500">
                 Global Digital Banking
               </span>
             </div>
           </Link>
 
-          <nav className="relative z-[110] hidden xl:flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-2 shadow-[0_0_30px_rgba(245,158,11,0.04)]">
+          <nav className="relative z-[110] hidden xl:flex shrink-0 items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] px-2 py-1.5 shadow-[0_0_30px_rgba(245,158,11,0.04)]">
             {navItems.map((item) => {
               const isActive = pathname === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`relative flex items-center gap-2 rounded-full px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] transition-all ${
+                  className={`relative flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] transition-all ${
                     item.isSpecial
                       ? 'text-amber-400 hover:text-white hover:bg-amber-500/15'
                       : isActive
@@ -207,25 +207,25 @@ export default function Header() {
                       : 'text-gray-300 hover:text-white hover:bg-white/6'
                   }`}
                 >
-                  {item.isSpecial && <Download size={13} className="text-amber-500" />}
+                  {item.isSpecial && <Download size={13} className="text-amber-500 shrink-0" />}
                   {item.label}
                 </Link>
               );
             })}
           </nav>
 
-          <div className="relative z-[110] hidden md:flex items-center gap-3">
+          <div className="relative z-[110] hidden md:flex shrink-0 items-center gap-2">
             <div className="relative">
               <button
                 onClick={() => {
                   setIsLangOpen(!isLangOpen);
                   setIsUserMenuOpen(false);
                 }}
-                className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-white transition-all hover:border-amber-500/30 hover:bg-white/[0.05]"
+                className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-white/[0.03] px-3 py-2 text-white transition-all hover:border-amber-500/30 hover:bg-white/[0.05]"
               >
-                <FlagCircle code={activeLangObj.code} size={20} />
-                <span className="text-xs font-bold uppercase tracking-[0.18em]">{activeLangObj.code}</span>
-                <ChevronDown size={14} className={`transition-transform ${isLangOpen ? 'rotate-180' : ''}`} />
+                <FlagCircle code={activeLangObj.code} size={18} />
+                <span className="text-[11px] font-bold uppercase tracking-[0.14em]">{activeLangObj.code}</span>
+                <ChevronDown size={13} className={`transition-transform ${isLangOpen ? 'rotate-180' : ''}`} />
               </button>
 
               <AnimatePresence>
@@ -309,18 +309,18 @@ export default function Header() {
                 </AnimatePresence>
               </div>
             ) : (
-              <div className="flex items-center gap-2">
+              <div className="flex shrink-0 items-center gap-1.5">
                 <a
                   href={WEB_APP_LOGIN_URL}
-                  className="flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-[11px] font-black uppercase tracking-[0.14em] text-white transition-all hover:border-amber-500/40 hover:bg-amber-500/10"
+                  className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-2 text-[10.5px] font-black uppercase tracking-[0.12em] text-white transition-all hover:border-amber-500/40 hover:bg-amber-500/10"
                 >
                   {translations.login[currentLang] || translations.login.en}
                 </a>
                 <a
                   href={WEB_APP_REGISTER_URL}
-                  className="flex items-center gap-1.5 whitespace-nowrap rounded-full border border-amber-500/25 bg-white px-4 py-2.5 text-[11px] font-black uppercase tracking-[0.14em] text-black transition-all hover:bg-amber-500"
+                  className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-amber-500/25 bg-white px-3.5 py-2 text-[10.5px] font-black uppercase tracking-[0.12em] text-black transition-all hover:bg-amber-500"
                 >
-                  <UserCircle2 size={15} />
+                  <UserCircle2 size={14} className="shrink-0" />
                   {translations.signup[currentLang] || translations.signup.en}
                 </a>
               </div>

@@ -566,7 +566,7 @@ export default function AboutUsPageEnglish() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
               {
                 name: 'Shaheen Safi',
@@ -602,6 +602,13 @@ export default function AboutUsPageEnglish() {
                 img: '/mobin-hassani.jpg',
                 href: `/${currentLang}/founder/mobin-hassani`,
                 color: 'border-cyan-500/30',
+              },
+              {
+                name: 'Faisal Salem',
+                role: 'Руководитель юридического отдела и юридический консультант',
+                img: '/faisal-salem.webp',
+                href: `/${currentLang}/founder/faisal-salem`,
+                color: 'border-amber-500/30',
               },
             ].map((member, i) => (
               <Link key={i} href={member.href} className="block group">
