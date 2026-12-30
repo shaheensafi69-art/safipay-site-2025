@@ -77,10 +77,10 @@ export default function AppDownloadPage() {
                 <div className="flex flex-col text-right">
                   <div className="flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                    <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider">التسجيل المسبق متاح الآن</span>
+                    <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider">متاح الآن على أندرويد</span>
                   </div>
                   <span className="text-sm font-black text-white group-hover:text-amber-400 transition-colors">
-                    التسجيل المسبق في جوجل بلاي
+                    تنزيل من جوجل بلاي
                   </span>
                   <span className="text-[9px] text-gray-400">net.safipay.app</span>
                 </div>
@@ -110,10 +110,10 @@ export default function AppDownloadPage() {
               </div>
               <div>
                 <h3 className="text-xs font-black text-amber-400 mb-1">
-                  التسجيل المسبق الرسمي في متجر Google Play
+                  تطبيق صافي‌بي الرسمي متاح الآن على متجر Google Play
                 </h3>
                 <p className="text-[11px] text-gray-300 leading-relaxed">
-                  تطبيق صافي‌بي الرسمي متاح الآن على جوجل بلاي. اضغط على <strong>Pre-register</strong> لتصلك الإشعارات فور الإطلاق ويتم تثبيت التطبيق تلقائياً على جهازك.
+                  تطبيق صافي‌بي الرسمي لأجهزة أندرويد متاح الآن للتنزيل المباشر على جوجل بلاي. اضغط على <strong>تثبيت / تنزيل</strong> للبدء فوراً.
                 </p>
               </div>
             </div>

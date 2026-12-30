@@ -77,10 +77,10 @@ export default function AppDownloadPage() {
                 <div className="flex flex-col text-left">
                   <div className="flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                    <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider">Vorregistrierung aktiv</span>
+                    <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider">Jetzt für Android verfügbar</span>
                   </div>
                   <span className="text-sm font-black text-white group-hover:text-amber-400 transition-colors">
-                    Vorregistrieren bei Google Play
+                    Bei Google Play herunterladen
                   </span>
                   <span className="text-[9px] text-gray-400">net.safipay.app</span>
                 </div>
@@ -110,10 +110,10 @@ export default function AppDownloadPage() {
               </div>
               <div>
                 <h3 className="text-xs font-black text-amber-400 mb-1">
-                  Offizielle Vorregistrierung im Google Play Store
+                  Offizielle SafiPay App jetzt im Google Play Store
                 </h3>
                 <p className="text-[11px] text-gray-300 leading-relaxed">
-                  Die offizielle SafiPay App ist jetzt im Google Play Store verfügbar. Klicken Sie auf <strong>Vorregistrieren (Pre-register)</strong>, um bei Veröffentlichung automatisch benachrichtigt zu werden.
+                  Die offizielle SafiPay Android-App ist jetzt im Google Play Store verfügbar. Klicken Sie auf <strong>Installieren</strong>, um direkt zu starten.
                 </p>
               </div>
             </div>

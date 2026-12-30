@@ -7,16 +7,17 @@ import {
   Landmark,
   Mail,
   Search,
-  ChevronDown,
   Scale,
   Lock,
   CheckCircle2,
   ArrowRight,
-  Globe,
-  FileText,
+  BookOpen,
+  Building2,
 } from 'lucide-react';
+import GlobalCurrencyGlobeBg from '@/components/GlobalCurrencyGlobeBg';
 import {
   getDepartmentCharter,
+  type CharterArticle,
   type DepartmentSlug,
 } from '@/data/departmentCharter';
 
@@ -25,7 +26,12 @@ interface Props {
   lang: string;
 }
 
-const ALL_DEPTS: Array<{ slug: DepartmentSlug; label: string; labelFa: string; email: string }> = [
+const ALL_DEPTS: Array<{
+  slug: DepartmentSlug;
+  label: string;
+  labelFa: string;
+  email: string;
+}> = [
   { slug: 'compliance', label: 'Compliance', labelFa: 'انطباق', email: 'compliance@safipay.net' },
   { slug: 'contact', label: 'Contact', labelFa: 'تماس شرکتی', email: 'contact@safipay.net' },
   { slug: 'information', label: 'Information', labelFa: 'اطلاعات', email: 'info@safipay.net' },
@@ -43,15 +49,8 @@ export default function EuropeanDepartmentPage({ slug, lang }: Props) {
     [slug, lang]
   );
 
-  const chapters = useMemo(
-    () => Array.from(new Set(articles.map((a) => a.chapter))),
-    [articles]
-  );
-
   const [selectedChapter, setSelectedChapter] = useState<string>('ALL');
   const [query, setQuery] = useState('');
-  const [expandedAll, setExpandedAll] = useState(false);
-  const [openNumber, setOpenNumber] = useState<number | null>(1);
 
   // Contact form state
   const [name, setName] = useState('');
@@ -64,19 +63,31 @@ export default function EuropeanDepartmentPage({ slug, lang }: Props) {
   const [refCode, setRefCode] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const filteredArticles = useMemo(() => {
+  const chapterGroups = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return articles.filter((a) => {
-      if (selectedChapter !== 'ALL' && a.chapter !== selectedChapter) return false;
-      if (!q) return true;
-      return (
-        a.title.toLowerCase().includes(q) ||
-        a.body.toLowerCase().includes(q) ||
-        a.standardRef.toLowerCase().includes(q) ||
-        String(a.number) === q
-      );
-    });
+    const groups = new Map<string, CharterArticle[]>();
+
+    for (const art of articles) {
+      if (selectedChapter !== 'ALL' && art.chapter !== selectedChapter) continue;
+      if (q) {
+        const match =
+          art.title.toLowerCase().includes(q) ||
+          art.body.toLowerCase().includes(q) ||
+          art.standardRef.toLowerCase().includes(q) ||
+          String(art.number) === q;
+        if (!match) continue;
+      }
+      const list = groups.get(art.chapter) ?? [];
+      list.push(art);
+      groups.set(art.chapter, list);
+    }
+    return Array.from(groups.entries());
   }, [articles, selectedChapter, query]);
+
+  const allChapterNames = useMemo(
+    () => Array.from(new Set(articles.map((a) => a.chapter))),
+    [articles]
+  );
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -116,9 +127,12 @@ export default function EuropeanDepartmentPage({ slug, lang }: Props) {
   return (
     <div
       dir={isRtl ? 'rtl' : 'ltr'}
-      className="min-h-screen bg-[#050505] text-zinc-100 pt-28 pb-24 px-4 sm:px-6 lg:px-8"
+      className="relative min-h-screen text-zinc-100 pt-28 pb-24 px-4 sm:px-6 lg:px-8"
     >
-      <div className="mx-auto max-w-6xl space-y-10">
+      {/* Live 3D Globe with Orbiting Currencies Background */}
+      <GlobalCurrencyGlobeBg />
+
+      <div className="relative z-10 mx-auto max-w-7xl space-y-10">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-zinc-400">
           <Link href={`/${lang}`} className="hover:text-amber-400 transition">
@@ -126,41 +140,57 @@ export default function EuropeanDepartmentPage({ slug, lang }: Props) {
           </Link>
           <span>/</span>
           <Link href={`/${lang}/information`} className="hover:text-amber-400 transition">
-            {isRtl ? 'مرکز دپارتمان‌ها' : 'Corporate Center'}
+            {isRtl ? 'مرکز دپارتمان‌های اروپا' : 'European Corporate Center'}
           </Link>
           <span>/</span>
           <span className="text-amber-400 font-semibold">{spec.title}</span>
         </nav>
 
-        {/* European Banking Hero */}
-        <section className="relative overflow-hidden rounded-3xl border border-amber-500/25 bg-gradient-to-br from-zinc-900 via-[#0a1612] to-black p-7 sm:p-10 shadow-2xl">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3.5 py-1 text-xs font-bold text-amber-300">
-              <Landmark className="h-3.5 w-3.5" />
+        {/* Executive European Banking Masthead */}
+        <section className="rounded-3xl border border-amber-500/30 bg-black/65 backdrop-blur-2xl p-7 sm:p-11 shadow-[0_24px_80px_rgba(0,0,0,0.65)]">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-amber-400/35 bg-amber-400/10 px-4 py-1.5 text-xs font-extrabold tracking-wide text-amber-300">
+              <Landmark className="h-4 w-4" />
               {spec.badge}
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-300">
-              <FileText className="h-3.5 w-3.5" />
-              {articles.length} {isRtl ? 'ماده رسمی و استاندارد اروپا' : 'Official Articles'}
-            </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 text-xs font-bold">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3.5 py-1.5 text-emerald-300">
+                <BookOpen className="h-3.5 w-3.5" />
+                {articles.length} {isRtl ? 'ماده رسمی لازم‌الاجرا' : 'Binding Articles'}
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-mono text-amber-200">
+                <Mail className="h-3.5 w-3.5 text-amber-400" />
+                {spec.email}
+              </span>
+            </div>
           </div>
 
-          <h1 className="mt-5 text-3xl sm:text-4xl font-black tracking-tight text-white">
-            {spec.title}
-          </h1>
-          <p className="mt-3 max-w-3xl text-sm sm:text-base leading-relaxed text-zinc-300">
-            {spec.subtitle}
-          </p>
-
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <div className="inline-flex items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900/90 px-4 py-2 text-xs font-semibold text-zinc-200">
-              <Mail className="h-4 w-4 text-amber-400" />
-              <span className="font-mono">{spec.email}</span>
+          <div className="mt-7 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-8">
+              <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+                {spec.title}
+              </h1>
+              <p className="mt-4 text-sm sm:text-base leading-relaxed text-zinc-300 max-w-3xl">
+                {spec.subtitle}
+              </p>
             </div>
+            <div className="lg:col-span-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-xs space-y-1.5 text-zinc-300">
+              <div className="flex items-center gap-2 font-extrabold text-amber-300">
+                <Building2 className="h-4 w-4" />
+                SAFI INTERNATIONAL CAPITAL LTD
+              </div>
+              <div className="text-zinc-400">UK Company No. 17063286</div>
+              <div className="text-zinc-400">
+                71-75 Shelton Street, Covent Garden, London WC2H 9JQ
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-6 flex flex-wrap gap-2 pt-4 border-t border-white/10">
             {spec.standards.map((st) => (
               <span
                 key={st}
-                className="rounded-xl border border-zinc-800 bg-black/60 px-3 py-1.5 text-[11px] font-bold text-amber-300"
+                className="rounded-lg border border-amber-500/25 bg-amber-500/10 px-3 py-1 text-[11px] font-bold text-amber-200"
               >
                 {st}
               </span>
@@ -168,18 +198,21 @@ export default function EuropeanDepartmentPage({ slug, lang }: Props) {
           </div>
         </section>
 
-        {/* Department Switcher Strip */}
-        <section aria-label="All Corporate Departments" className="flex flex-wrap gap-2">
+        {/* Department Switcher Bar */}
+        <section
+          aria-label="Corporate Departments"
+          className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2"
+        >
           {ALL_DEPTS.map((d) => {
             const active = d.slug === slug;
             return (
               <Link
                 key={d.slug}
                 href={`/${lang}/${d.slug}`}
-                className={`rounded-xl px-3.5 py-2 text-xs font-bold transition border ${
+                className={`rounded-xl px-3 py-2.5 text-center text-[11px] font-bold transition backdrop-blur-md border ${
                   active
-                    ? 'border-amber-400 bg-amber-400/15 text-amber-300'
-                    : 'border-zinc-800 bg-zinc-900/60 text-zinc-400 hover:border-zinc-700 hover:text-white'
+                    ? 'border-amber-400 bg-amber-400/20 text-amber-200 shadow-[0_0_20px_rgba(245,158,11,0.2)]'
+                    : 'border-white/10 bg-black/50 text-zinc-300 hover:border-amber-400/40 hover:text-white'
                 }`}
               >
                 {isRtl ? d.labelFa : d.label}
@@ -188,155 +221,75 @@ export default function EuropeanDepartmentPage({ slug, lang }: Props) {
           })}
         </section>
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* 72-Article Charter Column */}
-          <div className="lg:col-span-8 space-y-6">
-            <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4 sm:p-5 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="relative flex-1 min-w-[220px]">
-                  <Search className="h-4 w-4 text-zinc-400 absolute top-3 left-3.5" />
-                  <input
-                    type="search"
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                    placeholder={
-                      isRtl
-                        ? 'جستجو در ۷۲ ماده، استانداردهای اروپا، IBAN، GDPR، کارت...'
-                        : 'Search across 72 articles, PSD2, DORA, GDPR, KTAP, Tatum...'
-                    }
-                    className="w-full rounded-xl border border-zinc-700 bg-black/60 pl-10 pr-4 py-2 text-sm text-white placeholder:text-zinc-500 focus:border-amber-400 focus:outline-none"
-                  />
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setExpandedAll((v) => !v)}
-                  className="rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-2 text-xs font-bold text-amber-300 hover:bg-amber-400/20"
-                >
-                  {expandedAll
-                    ? isRtl
-                      ? 'بستن همه مواد'
-                      : 'Collapse All'
-                    : isRtl
-                      ? 'باز کردن همه ۷۲ ماده'
-                      : 'Expand All 72 Articles'}
-                </button>
+        {/* Main Regulatory Charter + Sticky Sidebar Layout */}
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
+          {/* Left Sticky Chapter Index & Secure Contact */}
+          <aside className="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
+            {/* Chapter Filter & Search */}
+            <div className="rounded-2xl border border-white/10 bg-black/70 backdrop-blur-xl p-5 space-y-4">
+              <div className="text-xs font-extrabold uppercase tracking-wider text-amber-400">
+                {isRtl ? 'فهرست فصول و جستجوی مواد' : 'Charter Index & Search'}
+              </div>
+              <div className="relative">
+                <Search className="h-4 w-4 text-zinc-400 absolute top-3 left-3.5" />
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder={
+                    isRtl
+                      ? 'جستجو در ۷۲ ماده...'
+                      : 'Filter 72 articles...'
+                  }
+                  className="w-full rounded-xl border border-white/15 bg-black/60 pl-10 pr-4 py-2 text-xs text-white placeholder:text-zinc-500 focus:border-amber-400 focus:outline-none"
+                />
               </div>
 
-              <div className="flex flex-wrap gap-2">
+              <div className="space-y-1.5">
                 <button
                   type="button"
                   onClick={() => setSelectedChapter('ALL')}
-                  className={`rounded-lg px-3 py-1.5 text-[11px] font-bold border ${
+                  className={`w-full text-start rounded-xl px-3 py-2 text-xs font-bold transition border ${
                     selectedChapter === 'ALL'
-                      ? 'border-amber-400 bg-amber-400/15 text-amber-300'
-                      : 'border-zinc-800 bg-black/40 text-zinc-400'
+                      ? 'border-amber-400/60 bg-amber-400/15 text-amber-200'
+                      : 'border-transparent bg-white/[0.03] text-zinc-400 hover:text-white'
                   }`}
                 >
-                  {isRtl ? `همه فصل‌ها (${articles.length} ماده)` : `All Chapters (${articles.length})`}
+                  {isRtl
+                    ? `تمام فصول (${articles.length} ماده کامل)`
+                    : `All Chapters (${articles.length} Full Articles)`}
                 </button>
-                {chapters.map((ch, idx) => (
+                {allChapterNames.map((ch, idx) => (
                   <button
                     key={ch}
                     type="button"
                     onClick={() => setSelectedChapter(ch)}
-                    className={`rounded-lg px-3 py-1.5 text-[11px] font-bold border ${
+                    className={`w-full text-start rounded-xl px-3 py-2 text-xs font-semibold transition border ${
                       selectedChapter === ch
-                        ? 'border-amber-400 bg-amber-400/15 text-amber-300'
-                        : 'border-zinc-800 bg-black/40 text-zinc-400 hover:text-zinc-200'
+                        ? 'border-amber-400/60 bg-amber-400/15 text-amber-200'
+                        : 'border-transparent bg-white/[0.02] text-zinc-400 hover:text-white'
                     }`}
                   >
-                    {isRtl ? `فصل ${idx + 1}` : `Chapter ${idx + 1}`}
+                    <span className="text-amber-400 font-extrabold me-1.5">
+                      {String(idx + 1).padStart(2, '0')}.
+                    </span>
+                    <span className="line-clamp-1">{ch}</span>
                   </button>
                 ))}
               </div>
             </div>
 
-            <div className="space-y-3">
-              {filteredArticles.map((art) => {
-                const isOpen = expandedAll || openNumber === art.number;
-                return (
-                  <article
-                    key={art.number}
-                    className="rounded-2xl border border-zinc-800 bg-zinc-900/50 overflow-hidden transition hover:border-zinc-700"
-                  >
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setOpenNumber(isOpen && !expandedAll ? null : art.number)
-                      }
-                      className="w-full flex items-center justify-between gap-4 px-5 py-4 text-start"
-                    >
-                      <div className="space-y-1">
-                        <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold text-amber-400">
-                          <span>
-                            {isRtl ? `ماده ${art.number}` : `Article ${art.number}`}
-                          </span>
-                          <span className="text-zinc-600">&bull;</span>
-                          <span className="text-emerald-400">{art.standardRef}</span>
-                        </div>
-                        <h2 className="text-sm sm:text-base font-bold text-white">
-                          {art.title}
-                        </h2>
-                      </div>
-                      <ChevronDown
-                        className={`h-4 w-4 shrink-0 text-zinc-400 transition-transform ${
-                          isOpen ? 'rotate-180 text-amber-400' : ''
-                        }`}
-                      />
-                    </button>
-                    {isOpen && (
-                      <div className="border-t border-zinc-800/80 px-5 py-4 text-xs sm:text-sm leading-relaxed text-zinc-300 bg-black/30">
-                        <div className="text-[11px] font-semibold text-zinc-500 mb-2">
-                          {art.chapter}
-                        </div>
-                        <p>{art.body}</p>
-                      </div>
-                    )}
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Right Column: Corporate Identity & Secure Contact */}
-          <aside className="lg:col-span-4 space-y-6">
-            <div className="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-6 space-y-4">
-              <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-amber-400">
-                <Scale className="h-4 w-4" />
-                {isRtl ? 'هویت رسمی و استاندارد اروپا' : 'Official Corporate Identity'}
-              </div>
-              <div className="text-xs text-zinc-300 space-y-2 leading-relaxed">
-                <p>
-                  <strong className="text-white">SAFI INTERNATIONAL CAPITAL LTD</strong>
-                </p>
-                <p>UK Company Registration: 17063286</p>
-                <p>71-75 Shelton Street, Covent Garden, London WC2H 9JQ, United Kingdom</p>
-              </div>
-              <div className="border-t border-zinc-800 pt-3 space-y-1.5 text-xs text-zinc-400">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
-                  <span>PSD2 / PSD3 &amp; SCA Aligned</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
-                  <span>5AMLD / 6AMLD &amp; FATF Controls</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
-                  <span>EU / UK GDPR &amp; DORA Resilience</span>
-                </div>
-              </div>
-            </div>
-
+            {/* Secure Department Contact Card */}
             {spec.contactEnabled ? (
-              <div className="rounded-2xl border border-zinc-800 bg-zinc-900/80 p-6 space-y-4">
-                <h2 className="text-base font-extrabold text-white">
-                  {isRtl ? `ارسال پیام امن به ${spec.title}` : `Contact ${spec.title}`}
-                </h2>
-                <p className="text-xs text-zinc-400">
+              <div className="rounded-2xl border border-amber-500/25 bg-black/75 backdrop-blur-xl p-6 space-y-4">
+                <div className="flex items-center gap-2 text-sm font-extrabold text-white">
+                  <Scale className="h-4 w-4 text-amber-400" />
+                  {isRtl ? `ارسال درخواست رسمی به ${spec.title}` : `Direct Inquiry — ${spec.title}`}
+                </div>
+                <p className="text-xs text-zinc-400 leading-relaxed">
                   {isRtl
-                    ? `پیام شما با کد پیگیری اختصاصی مستقیم به ${spec.email} ارسال می‌شود.`
-                    : `Routed securely to ${spec.email} with an automated reference code.`}
+                    ? `پیام شما مستقیم با کد پیگیری اختصاصی به ${spec.email} ارسال می‌شود.`
+                    : `Dispatched securely to ${spec.email} with an instant reference code.`}
                 </p>
                 <form onSubmit={handleSubmit} className="space-y-3">
                   <input
@@ -353,44 +306,44 @@ export default function EuropeanDepartmentPage({ slug, lang }: Props) {
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder={isRtl ? 'نام و نام خانوادگی' : 'Full Name'}
-                    className="w-full rounded-xl border border-zinc-700 bg-black/60 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-amber-400 focus:outline-none"
+                    placeholder={isRtl ? 'نام کامل' : 'Full Name'}
+                    className="w-full rounded-xl border border-white/15 bg-black/60 px-3.5 py-2.5 text-xs text-white placeholder:text-zinc-500 focus:border-amber-400 focus:outline-none"
                   />
                   <input
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder={isRtl ? 'ایمیل شما' : 'Your Email Address'}
-                    className="w-full rounded-xl border border-zinc-700 bg-black/60 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-amber-400 focus:outline-none"
+                    placeholder={isRtl ? 'نشانی ایمیل' : 'Email Address'}
+                    className="w-full rounded-xl border border-white/15 bg-black/60 px-3.5 py-2.5 text-xs text-white placeholder:text-zinc-500 focus:border-amber-400 focus:outline-none"
                   />
                   <input
                     required
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
-                    placeholder={isRtl ? 'موضوع' : 'Subject'}
-                    className="w-full rounded-xl border border-zinc-700 bg-black/60 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-amber-400 focus:outline-none"
+                    placeholder={isRtl ? 'موضوع درخواست' : 'Subject'}
+                    className="w-full rounded-xl border border-white/15 bg-black/60 px-3.5 py-2.5 text-xs text-white placeholder:text-zinc-500 focus:border-amber-400 focus:outline-none"
                   />
                   <input
                     value={referenceNumber}
                     onChange={(e) => setReferenceNumber(e.target.value)}
                     placeholder={isRtl ? 'شماره مرجع (اختیاری)' : 'Reference / Ticket ID (Optional)'}
-                    className="w-full rounded-xl border border-zinc-700 bg-black/60 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-amber-400 focus:outline-none"
+                    className="w-full rounded-xl border border-white/15 bg-black/60 px-3.5 py-2.5 text-xs text-white placeholder:text-zinc-500 focus:border-amber-400 focus:outline-none"
                   />
                   <textarea
                     required
                     rows={4}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder={isRtl ? 'متن پیام...' : 'Detailed message...'}
-                    className="w-full rounded-xl border border-zinc-700 bg-black/60 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-amber-400 focus:outline-none"
+                    placeholder={isRtl ? 'شرح کامل پیام...' : 'Detailed inquiry...'}
+                    className="w-full rounded-xl border border-white/15 bg-black/60 px-3.5 py-2.5 text-xs text-white placeholder:text-zinc-500 focus:border-amber-400 focus:outline-none"
                   />
                   <div className="flex items-start gap-2 text-[11px] text-zinc-400">
                     <Lock className="h-3.5 w-3.5 text-amber-400 shrink-0 mt-0.5" />
                     <span>
                       {isRtl
-                        ? 'هرگز رمز عبور، PIN، CVV، OTP یا تصویر مدارک هویتی را از طریق فرم عمومی ارسال نکنید.'
-                        : 'Never submit passwords, PINs, CVVs, OTPs, or identity documents via public forms.'}
+                        ? 'هرگز رمز عبور، PIN، CVV، OTP یا تصویر مدارک را اینجا ارسال نکنید.'
+                        : 'Never submit passwords, PINs, CVVs, OTPs, or ID photos here.'}
                     </span>
                   </div>
                   {errorMsg && (
@@ -400,47 +353,96 @@ export default function EuropeanDepartmentPage({ slug, lang }: Props) {
                   )}
                   {refCode && (
                     <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-3 text-xs text-emerald-300">
-                      {isRtl ? 'پیام ثبت شد. کد پیگیری:' : 'Inquiry received. Reference:'}{' '}
+                      {isRtl ? 'ثبت شد. کد پیگیری:' : 'Logged. Reference:'}{' '}
                       <strong className="font-mono">{refCode}</strong>
                     </div>
                   )}
                   <button
                     type="submit"
                     disabled={busy}
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-amber-400 px-4 py-3 text-sm font-black text-black hover:bg-amber-300 transition disabled:opacity-60"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-amber-400 px-4 py-3 text-xs font-black text-black hover:bg-amber-300 transition disabled:opacity-60"
                   >
                     {busy
                       ? isRtl
                         ? 'در حال ارسال...'
-                        : 'Sending...'
+                        : 'Dispatching...'
                       : isRtl
-                        ? 'ارسال امن پیام'
+                        ? 'ارسال ایمن پیام'
                         : 'Send Secure Inquiry'}
                     <ArrowRight className="h-4 w-4" />
                   </button>
                 </form>
               </div>
             ) : (
-              <div className="rounded-2xl border border-zinc-800 bg-zinc-900/80 p-6 space-y-4">
+              <div className="rounded-2xl border border-amber-500/25 bg-black/75 backdrop-blur-xl p-6 space-y-4">
                 <div className="flex items-center gap-2 text-sm font-extrabold text-white">
                   <ShieldCheck className="h-5 w-5 text-amber-400" />
-                  {isRtl ? 'آدرس ارسال خودکار' : 'Automated Outbound Address'}
+                  {isRtl ? 'فرستنده خودکار سیستم' : 'Automated Outbound System'}
                 </div>
                 <p className="text-xs leading-relaxed text-zinc-400">
                   {isRtl
-                    ? 'آدرس no-reply@safipay.net صرفاً برای ارسال کدهای OTP، هشدارهای امنیتی و رسیدهای تراکنش است و پاسخ‌ها در آن خوانده نمی‌شود.'
-                    : 'no-reply@safipay.net is strictly for automated OTPs, security alerts, and receipts. Replies are not monitored.'}
+                    ? 'نشانی no-reply@safipay.net صرفاً برای ارسال کدهای تایید، هشدارهای امنیتی و رسیدها استفاده می‌شود و پاسخ‌ها در آن بررسی نمی‌شود.'
+                    : 'no-reply@safipay.net is exclusively for automated OTPs, security alerts, and receipts. Replies are not monitored.'}
                 </p>
                 <Link
                   href={`/${lang}/support`}
                   className="inline-flex w-full items-center justify-between rounded-xl bg-amber-400 px-4 py-3 text-xs font-black text-black hover:bg-amber-300"
                 >
-                  <span>{isRtl ? 'ارتباط با پشتیبانی مشتریان' : 'Go to Customer Support'}</span>
+                  <span>{isRtl ? 'تماس با پشتیبانی مشتریان' : 'Contact Customer Support'}</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
             )}
           </aside>
+
+          {/* Right Open Editorial Regulatory Articles (NO FAQ Accordions!) */}
+          <div className="lg:col-span-8 space-y-10">
+            {chapterGroups.map(([chapterTitle, chapterArticles]) => (
+              <section
+                key={chapterTitle}
+                className="rounded-3xl border border-white/10 bg-black/60 backdrop-blur-xl p-6 sm:p-8 space-y-6"
+              >
+                <div className="border-b border-amber-500/25 pb-4 flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="text-lg sm:text-xl font-black text-amber-300">
+                    {chapterTitle}
+                  </h2>
+                  <span className="text-[11px] font-bold text-zinc-400">
+                    {chapterArticles.length}{' '}
+                    {isRtl ? 'ماده' : 'Articles'}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {chapterArticles.map((art) => (
+                    <article
+                      key={art.number}
+                      className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 flex flex-col justify-between gap-3 hover:border-amber-400/35 transition"
+                    >
+                      <div className="space-y-2.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="inline-flex items-center rounded-md bg-amber-400/15 border border-amber-400/30 px-2.5 py-0.5 font-mono text-[11px] font-extrabold text-amber-300">
+                            {isRtl
+                              ? `ماده ${String(art.number).padStart(2, '0')}`
+                              : `ART. ${String(art.number).padStart(2, '0')}`}
+                          </span>
+                          <span className="text-[10px] font-bold text-emerald-400 flex items-center gap-1">
+                            <CheckCircle2 className="h-3 w-3" />
+                            {art.standardRef}
+                          </span>
+                        </div>
+                        <h3 className="text-sm font-extrabold text-white leading-snug">
+                          {art.title}
+                        </h3>
+                        <p className="text-xs leading-relaxed text-zinc-300">
+                          {art.body}
+                        </p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
         </div>
       </div>
     </div>

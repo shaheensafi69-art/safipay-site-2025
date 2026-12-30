@@ -78,10 +78,10 @@ export default function AppDownloadPage() {
                 <div className="flex flex-col text-left">
                   <div className="flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                    <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider">Pre-Registration Live</span>
+                    <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider">Available Now on Android</span>
                   </div>
                   <span className="text-sm font-black text-white group-hover:text-amber-400 transition-colors">
-                    Pre-Register on Google Play
+                    Download on Google Play
                   </span>
                   <span className="text-[9px] text-gray-400">net.safipay.app</span>
                 </div>
@@ -111,10 +111,10 @@ export default function AppDownloadPage() {
               </div>
               <div>
                 <h3 className="text-xs font-black text-amber-400 mb-1">
-                  Official Google Play Store Pre-Registration Open
+                  Official SafiPay App Live on Google Play Store
                 </h3>
                 <p className="text-[11px] text-gray-300 leading-relaxed">
-                  The official SafiPay mobile neobank application is now live on Google Play. Click <strong>Pre-register</strong> to be notified the moment the app launches and have it installed automatically.
+                  The official SafiPay mobile neobank application is now live on Android. Click <strong>Install / Download</strong> on Google Play to get started with multi-currency accounts and virtual Visa cards.
                 </p>
               </div>
             </div>

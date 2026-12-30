@@ -627,7 +627,7 @@ export default function Footer() {
               </a>
             </div>
 
-            {/* Box 3: Google Play Pre-Registration Banner */}
+            {/* Box 3: Google Play Download Banner */}
             <a
               href="https://play.google.com/store/apps/details?id=net.safipay.app&hl=en_GB"
               target="_blank"
@@ -642,10 +642,12 @@ export default function Footer() {
                   <div className="flex items-center gap-2 mb-1">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
                     <span className="text-[10px] font-black uppercase tracking-wider text-emerald-400">Google Play Store</span>
-                    <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[9px] font-bold border border-amber-500/30">Pre-Register</span>
+                    <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[9px] font-bold border border-emerald-500/30">
+                      {currentLang === 'fa' ? 'دانلود' : currentLang === 'ps' ? 'ډاونلوډ' : currentLang === 'ar' ? 'تنزيل' : 'Download'}
+                    </span>
                   </div>
                   <div className="text-sm sm:text-base font-black text-white group-hover:text-amber-400 transition-colors">
-                    {currentLang === 'fa' ? 'پیش‌ثبت‌نام رسمی اپلیکیشن صافی‌پی در گوگل پلی' : currentLang === 'ps' ? 'په ګوګل پلی کې د صافي پي د اپلیکیشن رسمي مخکې نوم لیکنه' : currentLang === 'ar' ? 'التسجيل المسبق الرسمي لتطبيق صافي‌بي على Google Play' : 'SafiPay Official App Pre-Registration on Google Play'}
+                    {currentLang === 'fa' ? 'دانلود رسمی اپلیکیشن صافی‌پی در گوگل پلی' : currentLang === 'ps' ? 'په ګوګل پلی کې د صافي پي رسمي اپلیکیشن ډاونلوډ' : currentLang === 'ar' ? 'تنزيل تطبيق صافي‌بي الرسمي على Google Play' : 'Download Official SafiPay App on Google Play'}
                   </div>
                   <p className="text-[11px] text-gray-400 mt-0.5">
                     {currentLang === 'fa' ? 'افتتاح حساب بانکی اروپایی، ویزا کارت مجازی و تراکنش‌های آنی در اندروید' : currentLang === 'ps' ? 'اروپایي بانکي حساب، ویزا کارت او چټکې پیسې په انډرایډ کې' : 'European IBAN account, virtual Visa card, and instant transfers on Android'}
@@ -657,28 +659,46 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-white/5 py-6">
-          <div className="text-[10px] font-black uppercase tracking-[0.25em] text-amber-400/90 mb-3 text-center md:text-start">
-            {isRtl ? 'دپارتمان‌های رسمی و استاندارد بانکداری اروپا' : 'SafiPay Corporate Departments & European Banking Charters'}
+        <div className="border-t border-white/5 py-8">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <div>
+              <div className="text-[10px] font-black uppercase tracking-[0.28em] text-amber-400">
+                {isRtl ? 'مرکز دپارتمان‌های رسمی و استاندارد بانکداری اروپا' : 'SafiPay Corporate Departments & European Banking Charters'}
+              </div>
+              <p className="text-[11px] text-gray-500 mt-1">
+                {isRtl ? 'هر دپارتمان دارای ۷۲ ماده انطباقی، استانداردهای بانکی اروپا و درگاه ارتباطی مستقل است.' : 'Each department publishes 72 European banking governance articles and a dedicated @safipay.net channel.'}
+              </p>
+            </div>
+            <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-[10px] font-bold text-amber-300">
+              9 Corporate Units
+            </span>
           </div>
-          <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 text-[11px] font-bold text-gray-400">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {[
-              { slug: 'compliance', label: isRtl ? 'انطباق (Compliance)' : 'Compliance' },
-              { slug: 'contact', label: isRtl ? 'تماس شرکتی' : 'Contact' },
-              { slug: 'information', label: isRtl ? 'اطلاعات عمومی' : 'Information' },
-              { slug: 'legal', label: isRtl ? 'مرکز حقوقی (Legal)' : 'Legal Center' },
-              { slug: 'communications', label: isRtl ? 'ارتباطات خودکار' : 'Communications' },
-              { slug: 'onboarding', label: isRtl ? 'پذیرش مشتریان' : 'Onboarding' },
-              { slug: 'support', label: isRtl ? 'پشتیبانی مشتریان' : 'Support' },
-              { slug: 'finance', label: isRtl ? 'امور مالی (Finance)' : 'Finance' },
-              { slug: 'security', label: isRtl ? 'امنیت سایبری (Security)' : 'Security' },
+              { slug: 'compliance', email: 'compliance@safipay.net', label: isRtl ? 'دپارتمان انطباق (Compliance)' : 'Compliance Department' },
+              { slug: 'contact', email: 'contact@safipay.net', label: isRtl ? 'ارتباطات شرکتی (Contact)' : 'Corporate Contact' },
+              { slug: 'information', email: 'info@safipay.net', label: isRtl ? 'اطلاعات عمومی (Information)' : 'Information Department' },
+              { slug: 'legal', email: 'legal@safipay.net', label: isRtl ? 'مرکز حقوقی (Legal Center)' : 'Legal Department' },
+              { slug: 'communications', email: 'no-reply@safipay.net', label: isRtl ? 'ارتباطات خودکار (No-Reply)' : 'Automated Communications' },
+              { slug: 'onboarding', email: 'onboarding@safipay.net', label: isRtl ? 'پذیرش مشتریان (Onboarding)' : 'Customer Onboarding' },
+              { slug: 'support', email: 'support@safipay.net', label: isRtl ? 'پشتیبانی مشتریان (Support)' : 'Customer Support' },
+              { slug: 'finance', email: 'finance@safipay.net', label: isRtl ? 'عملیات مالی (Finance)' : 'Finance Department' },
+              { slug: 'security', email: 'security@safipay.net', label: isRtl ? 'امنیت سایبری (Security)' : 'Security Department' },
             ].map((d) => (
               <Link
                 key={d.slug}
                 href={`/${currentLang}/${d.slug}`}
-                className="rounded-lg border border-white/10 bg-white/[0.02] px-3 py-1.5 hover:border-amber-400/50 hover:text-amber-300 transition-colors"
+                className="group flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.025] px-4 py-3 hover:border-amber-400/50 hover:bg-amber-400/[0.06] transition-all"
               >
-                {d.label}
+                <div>
+                  <div className="text-xs font-extrabold text-white group-hover:text-amber-300 transition-colors">
+                    {d.label}
+                  </div>
+                  <div className="text-[10px] font-mono text-gray-400 mt-0.5">
+                    {d.email}
+                  </div>
+                </div>
+                <ArrowUpRight size={15} className="text-gray-500 group-hover:text-amber-400 transition-colors shrink-0" />
               </Link>
             ))}
           </div>

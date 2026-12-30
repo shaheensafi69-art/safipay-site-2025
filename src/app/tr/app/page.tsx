@@ -77,10 +77,10 @@ export default function AppDownloadPage() {
                 <div className="flex flex-col text-left">
                   <div className="flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                    <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider">Ön Kayıt Açıldı</span>
+                    <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider">Android'de Yayında</span>
                   </div>
                   <span className="text-sm font-black text-white group-hover:text-amber-400 transition-colors">
-                    Google Play'de Ön Kayıt Yap
+                    Google Play'den İndir
                   </span>
                   <span className="text-[9px] text-gray-400">net.safipay.app</span>
                 </div>
@@ -110,10 +110,10 @@ export default function AppDownloadPage() {
               </div>
               <div>
                 <h3 className="text-xs font-black text-amber-400 mb-1">
-                  Google Play Store Resmi Ön Kayıt Yayında
+                  Resmi SafiPay Uygulaması Google Play Store'da Yayında
                 </h3>
                 <p className="text-[11px] text-gray-300 leading-relaxed">
-                  Resmi SafiPay uygulaması artık Google Play'de. <strong>Ön Kayıt Yap (Pre-register)</strong> butonuna tıklayarak yayınlandığı anda otomatik indirilmesini sağlayın.
+                  Resmi SafiPay Android uygulaması artık Google Play'de yayında. Hemen kullanmaya başlamak için <strong>İndir / Yükle</strong> butonuna tıklayın.
                 </p>
               </div>
             </div>

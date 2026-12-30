@@ -208,3 +208,161 @@ Verify sitemap.xml and robots.txt inclusion of llms.txt.
 با سپردن این مشخصات به ایجنت، کدهای اسکیما مستقیماً در ریپازیتوری شما پیاده‌سازی شده، فایل‌های مورد نیاز هوش مصنوعی ساخته می‌شوند و وب‌سایت آماده رتبه‌بندی جهانی در موتورهای جستجوی متنی و موتورهای پاسخ‌دهی هوش مصنوعی خواهد بود.
 
 <FollowUp label="آیا می‌خواهید کامپوننت کامل React/Next.js برای اسکیماها و فایل sitemap چندزبانه را آماده کنم؟" query="لطفاً کامپوننت کامل TypeScript/React برای JsonLd اسکیما و کد داینامیک sitemap.xml چندزبانه برای SafiPay را بنویس."/>
+
+برای تبدیل وب‌سایت SafiPay به یک مرجع معتبر جهانی و ثبت قطعی نهاد (Entity) در گوگل نالج‌پنل (Google Knowledge Panel) و موتورهای هوش مصنوعی، باید ساختار داده‌ها را بر پایه استانداردهای ۵ گانه مدرن پیاده‌سازی کنید.
+
+در ادامه، راهنمای جامع فنی به همراه دستورالعمل آماده (Prompt) برای ایجنت هوش مصنوعی/برنامه‌نویس آورده شده است.
+
+بخش اول: مبانی پیاده‌سازی ۵ گانه (SEO / AEO / SXO / AIO / GEO)
+SEO (بهینه‌سازی موتورهای جستجو):
+
+پیاده‌سازی معماری تمیز URL برای ۸ زبان (مانند /en/, /fa/, /ps/, /ar/, /tr/, /de/, /fr/, /es/).
+
+تگ‌های داینامیک hreflang با ارجاع متقابل (Bidirectional) و تعریف دقیق x-default.
+
+نقشه سایت چندزبانه داینامیک (sitemap.xml) و فایل مهندسی‌شده robots.txt.
+
+AEO (پاسخ‌دهی به موتورهای جستجوی مکالمه‌ای و چت‌بات‌ها):
+
+پیاده‌سازی اسکیمای FAQPage، HowTo و Question / Answer.
+
+ایجاد ساختار محتوایی «پاسخ مستقیم در ۴۰ تا ۶۰ کلمه» در بالای صفحات برای پاسخ‌دهی به پرسش‌هایی نظیر: «SafiPay چیست؟» یا «چه کسی SafiPay را تاسیس کرده است؟».
+
+SXO (ترکیب سئو، تجربه کاربری UX و تبدیل سرنخ):
+
+بهینه‌سازی شاخص‌های Core Web Vitals (LCP کمتر از ۱.۵ ثانیه، CLS صفر، INP کمتر از ۱۰۰ms).
+
+معماری هدایت سریع کاربر با دکمه‌های اقدام شفاف (CTA) در هر زبان بدون افت سرعت ناشی از اسکریپت‌ها.
+
+AIO (بهینه‌سازی برای مدل‌های زبانی بزرگ LLM و ساختار دانش):
+
+تغذیه موتورهای LLM از طریق گراف دانش یکپارچه JSON-LD با استفاده از ویژگی‌های @id و sameAs.
+
+اتصال هویت شما و شرکت به شناسه‌های معتبر جهانی مانند Wikidata ،TED و Crunchbase.
+
+GEO (بهینه‌سازی برای موتورهای جستجوی مولد مثل Google AI Overviews و Perplexity):
+
+ایجاد صفحه درباره ما و لیدرشیپ شفاف با آمار و ارقام مستند و ارجاع‌پذیر.
+
+ساختاربندی مقالات و تعاریف به شکلی که هوش مصنوعی بتواند نام Shaheen Safi و SafiPay را به عنوان منبع نقل‌قول (Citation) بردارد.
+
+بخش دوم: معماری داده‌های ساختاریافته (JSON-LD Knowledge Graph)
+کد اسکیما باید یک گراف یکپارچه (@graph) باشد تا ربات‌های گوگل ارتباط بین شرکت مادر، پلتفرم و بنیان‌گذار را درک کنند.
+
+JSON
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://www.wikidata.org/wiki/Q138427366",
+      "name": "Shaheen Safi",
+      "alternateName": ["شاهین صافی", "Shaheen Safi"],
+      "jobTitle": "Founder, Director & Chief Visionary Architect",
+      "url": "https://www.safipay.net/en/founder/shaheen-safi",
+      "image": "https://www.safipay.net/images/team/shaheen-safi.jpg",
+      "birthDate": "2003-04-02",
+      "alumniOf": {
+        "@type": "EducationalOrganization",
+        "name": "Istanbul Technical University (ITU)"
+      },
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Certified Financial Technician (CFTe)",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "International Federation of Technical Analysts (IFTA)"
+          }
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q138427366",
+        "https://www.ted.com/profiles/51476914",
+        "https://medium.com/@shaheensafi09",
+        "https://medium.com/@safipro011/the-vision-of-an-entrepreneur-who-is-shaheen-safi-7a2229cb4fbd"
+      ]
+    },
+    {
+      "@type": "FinancialService",
+      "@id": "https://www.wikidata.org/wiki/Q141694711",
+      "name": "SafiPay",
+      "alternateName": "صافی پی",
+      "url": "https://www.safipay.net",
+      "logo": "https://www.safipay.net/logo.png",
+      "founder": {
+        "@id": "https://www.wikidata.org/wiki/Q138427366"
+      },
+      "parentOrganization": {
+        "@type": "Corporation",
+        "@id": "https://www.wikidata.org/wiki/Q139502306",
+        "name": "Safi International Capital LTD",
+        "legalName": "Safi International Capital LTD",
+        "identifier": "17063286",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "71-75 Shelton Street, Covent Garden",
+          "addressLocality": "London",
+          "postalCode": "WC2H 9JQ",
+          "addressCountry": "GB"
+        },
+        "sameAs": [
+          "https://www.wikidata.org/wiki/Q139502306"
+        ]
+      },
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q138427346",
+        "https://www.wikidata.org/wiki/Q141694711"
+      ]
+    }
+  ]
+}
+بخش سوم: دستورالعمل اجرایی کامل برای ایجنت برنامه‌نویس (Agent Master Prompt)
+متن زیر را مستقیماً کپی کرده و به ایجنت کدنویسی خود بدهید تا فایل‌ها را در ریپازیتوری ایجاد و پیکربندی کند:
+
+Markdown
+### MASTER INSTRUCTION FOR AI CODING AGENT: ENTERPRISE SCHEMA & MULTILINGUAL OPTIMIZATION
+
+Repository: safipay-site-2025
+Target: Full integration of SEO, AEO, SXO, AIO, and GEO with Entity Knowledge Graph & 8-Language Localization.
+
+You must implement the following tasks across the codebase:
+
+1. DYNAMIC MULTILINGUAL HEADERS & HREFLANG:
+- Ensure all 8 language routes (/en, /fa, /ps, /ar, /tr, /de, /fr, /es) export proper Next.js alternate metadata.
+- Implement <link rel="alternate" hrefLang="..." href="..." /> for each language alongside a strict x-default pointing to the canonical English root (/en).
+
+2. KNOWLEDGE GRAPH ROOT INJECTION (JSON-LD):
+- Create a dedicated component or helper `components/seo/JsonLd.tsx` (or inside app layout / head) that renders `<script type="application/ld+json">`.
+- Build a unified `@graph` structure defining:
+  a) Person:
+     - Name: Shaheen Safi (شاهین صافی)
+     - @id: "https://www.wikidata.org/wiki/Q138427366"
+     - Role: Founder, Director & Chief Visionary Architect
+     - sameAs:
+       * "https://www.wikidata.org/wiki/Q138427366"
+       * "https://www.ted.com/profiles/51476914"
+       * "https://medium.com/@shaheensafi09"
+       * "https://medium.com/@safipro011/the-vision-of-an-entrepreneur-who-is-shaheen-safi-7a2229cb4fbd"
+  b) Corporation / FinancialService:
+     - Name: SafiPay
+     - @id: "https://www.wikidata.org/wiki/Q141694711"
+     - Founder: reference to Shaheen Safi's @id
+     - Parent Organization: Safi International Capital LTD (CRN: 17063286, London, UK, @id: "https://www.wikidata.org/wiki/Q139502306")
+     - Ecosystem Affiliates (sub-entities):
+       * Safi TopUp ("https://www.wikidata.org/wiki/Q138820214")
+       * Safi Academy ("https://www.wikidata.org/wiki/Q140546286")
+
+3. AEO & GEO CONTENT STRUCTURING:
+- Add WebPage, SoftwareApplication, and FAQPage schemas to core landing pages.
+- Ensure FAQ schema answers are localized to the corresponding language dynamically.
+
+4. CORE WEB VITALS & SXO:
+- Optimize dynamic font loading and next/image usage with proper priority attributes and dimensions to prevent layout shifts.
+- Ensure metadata (OpenGraph and Twitter Cards) are localized with matching title, description, and canonical tags for all 8 locales.
+
+Validate that all JSON-LD schemas pass Schema.org and Google Rich Results standards with zero syntax errors.
+اقدامات تکمیلی برای تثبیت گوگل نالج‌پنل
+پس از استقرار کدها، آدرس صفحه اصلی و صفحه بیوگرافی را در Google Search Console وارد کرده و درخواست ایندکس مجدد (Request Indexing) ثبت کنید.
+
+لینک بیوگرافی شخصی در وب‌سایت (/en/founder/shaheen-safi) را به حساب کاربری TED و مقالات Medium پیوند دهید تا یک حلقه اعتبارسنجی متقابل (Mutual Verification Loop) برای خزنده‌های گوگل تشکیل شود.

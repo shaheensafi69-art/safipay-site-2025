@@ -4,8 +4,13 @@ import { NextResponse, type NextRequest } from 'next/server'
 const locales = ['fa', 'en', 'ps', 'fr', 'de', 'tr', 'ar', 'ru'];
 const defaultLocale = 'en';
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  if (pathname === "/") {
+    const url = request.nextUrl.clone();
+    url.pathname = "/en";
+    return NextResponse.redirect(url);
+  }
 
   // ۱. نادیده گرفتن فایل‌های سیستمی و تصاویر
   if (
@@ -51,7 +56,7 @@ export async function middleware(request: NextRequest) {
     }
   );
 
-  // دریافت سشن کاربر (بسیار مهم: از getUser برای امنیت بیشتر در Middleware استفاده کنید)
+  // دریافت سشن کاربر
   const { data: { session } } = await supabase.auth.getSession();
 
   // ۳. مدیریت زبان (i18n)
@@ -68,7 +73,6 @@ export async function middleware(request: NextRequest) {
   const currentLang = pathname.split('/')[1] || defaultLocale;
 
   // ۴. اصلاح منطق صفحات محافظت شده
-  // نکته: نام مسیرها را دقیقاً مطابق با پروژه (signup و login) قرار دادیم
   const isAuthPage = pathname.includes('/login') || pathname.includes('/signup');
   const isUserPage = pathname.includes(`/${currentLang}/user`) && !isAuthPage;
 

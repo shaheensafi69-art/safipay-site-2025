@@ -77,10 +77,10 @@ export default function AppDownloadPage() {
                 <div className="flex flex-col text-right">
                   <div className="flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                    <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider">پیش‌ثبت‌نام فعال شد</span>
+                    <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider">منتشر شد در اندروید</span>
                   </div>
                   <span className="text-sm font-black text-white group-hover:text-amber-400 transition-colors">
-                    پیش‌ثبت‌نام در گوگل پلی
+                    دانلود از گوگل پلی
                   </span>
                   <span className="text-[9px] text-gray-400">net.safipay.app</span>
                 </div>
@@ -110,10 +110,10 @@ export default function AppDownloadPage() {
               </div>
               <div>
                 <h3 className="text-xs font-black text-amber-400 mb-1">
-                  پیش‌ثبت‌نام نسخه رسمی در Google Play Store
+                  نسخه رسمی اندروید در Google Play Store منتشر شد
                 </h3>
                 <p className="text-[11px] text-gray-300 leading-relaxed">
-                  اپلیکیشن رسمی نئوبانک صافی‌پی در فروشگاه گوگل پلی قرار گرفت. با کلیک بر روی گزینه <strong>Pre-register</strong>، به محض انتشار عمومی، نرم‌افزار به صورت خودکار بر روی دستگاه شما نصب خواهد شد.
+                  اپلیکیشن رسمی نئوبانک صافی‌پی هم‌اکنون در فروشگاه گوگل پلی در دسترس است. برای نصب و استفاده از حساب بانکی و کارت‌های مجازی همین حالا روی <strong>دانلود</strong> کلیک کنید.
                 </p>
               </div>
             </div>

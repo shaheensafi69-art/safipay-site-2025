@@ -77,10 +77,10 @@ export default function AppDownloadPage() {
                 <div className="flex flex-col text-right">
                   <div className="flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                    <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider">مخکې نوم لیکنه فعاله شوه</span>
+                    <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider">په انډرایډ کې خپور شو</span>
                   </div>
                   <span className="text-sm font-black text-white group-hover:text-amber-400 transition-colors">
-                    په ګوګل پلی کې مخکې نوم لیکنه
+                    له ګوګل پلی څخه ډاونلوډ کړئ
                   </span>
                   <span className="text-[9px] text-gray-400">net.safipay.app</span>
                 </div>
@@ -110,10 +110,10 @@ export default function AppDownloadPage() {
               </div>
               <div>
                 <h3 className="text-xs font-black text-amber-400 mb-1">
-                  په ګوګل پلی سټور کې رسمي مخکې نوم لیکنه (Pre-register)
+                  د صافي‌پی رسمي انډرایډ اپلیکیشن په Google Play کې خپور شو
                 </h3>
                 <p className="text-[11px] text-gray-300 leading-relaxed">
-                  د صافي‌پی رسمي اپلیکیشن په ګوګل پلی کې خپور شوی. په <strong>Pre-register</strong> کلیک وکړئ ترڅو د خپریدو سره سم په اوتومات ډول ستاسو په موبایل کې نصب شي.
+                  د صافي‌پی رسمي اپلیکیشن اوس په ګوګل پلی کې د ډاونلوډ لپاره چمتو دی. په <strong>ډاونلوډ</strong> کلیک وکړئ ترڅو همدا اوس یې په خپل موبایل کې نصب کړئ.
                 </p>
               </div>
             </div>

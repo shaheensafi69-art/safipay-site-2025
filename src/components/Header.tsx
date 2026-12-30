@@ -13,6 +13,8 @@ import {
   LayoutDashboard,
   Globe2,
   ArrowUpRight,
+  ArrowLeft,
+  ArrowRight,
 } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -162,7 +164,21 @@ export default function Header() {
     { href: `/${currentLang}/about`, label: translations.about[currentLang] || translations.about.en },
   ];
 
+  const isFounderPage = pathname?.includes('/founder/');
+  const BackIcon = isRtl ? ArrowRight : ArrowLeft;
+  const backToTeamLabel: Record<string, string> = {
+    en: 'Back to Leadership Team',
+    fa: 'بازگشت به تیم رهبری',
+    ps: 'د مشرتابه ټیم ته ستنېدل',
+    ar: 'العودة إلى فريق القيادة',
+    de: 'Zurück zum Führungsteam',
+    fr: 'Retour à la direction',
+    tr: 'Yönetim Ekibine Dön',
+    ru: 'Вернуться к руководству',
+  };
+
   return (
+    <>
     <header
       dir={isRtl ? 'rtl' : 'ltr'}
       className={`fixed inset-x-0 top-0 z-[100] transition-all duration-500 ${scrolled ? 'py-3' : 'py-5'}`}
@@ -485,5 +501,22 @@ export default function Header() {
         )}
       </AnimatePresence>
     </header>
+    {isFounderPage && (
+      <div
+        dir={isRtl ? 'rtl' : 'ltr'}
+        className="fixed inset-x-0 top-[76px] sm:top-[84px] z-[90] pointer-events-none"
+      >
+        <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-2">
+          <Link
+            href={`/${currentLang}/about#leadership`}
+            className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/75 px-4 py-2 text-xs font-bold text-gray-200 backdrop-blur-xl shadow-lg transition-all hover:border-amber-500/50 hover:text-amber-300"
+          >
+            <BackIcon size={14} />
+            <span>{backToTeamLabel[currentLang] || backToTeamLabel.en}</span>
+          </Link>
+        </div>
+      </div>
+    )}
+    </>
   );
 }

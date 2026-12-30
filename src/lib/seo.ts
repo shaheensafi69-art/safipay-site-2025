@@ -423,10 +423,10 @@ export function getLocalizedFaqSchema(locale: string = 'en') {
         },
         {
           '@type': 'Question',
-          'name': 'چگونه می‌توان اپلیکیشن صفی‌پی را در گوگل پلی پیش‌ثبت‌نام کرد؟',
+          'name': 'چگونه می‌توان اپلیکیشن صفی‌پی را در گوگل پلی دانلود کرد؟',
           'acceptedAnswer': {
             '@type': 'Answer',
-            'text': 'اپلیکیشن رسمی صفی‌پی هم‌اکنون با شناسه بسته net.safipay.app در فروشگاه گوگل پلی در دسترس است. کاربران می‌توانند با جستجوی SafiPay یا مراجعه به صفحه رسمی اپلیکیشن اقدام به پیش‌ثبت‌نام (Pre-Register) نمایند تا بلافاصله پس از انتشار، به حساب بانکی و کارت‌های مجازی دسترسی یابند.'
+            'text': 'اپلیکیشن رسمی صفی‌پی هم‌اکنون با شناسه بسته net.safipay.app در فروشگاه گوگل پلی منتشر شده و قابل دانلود است. کاربران می‌توانند با جستجوی SafiPay یا مراجعه به صفحه رسمی اپلیکیشن آن را دانلود و به حساب بانکی و کارت‌های مجازی دسترسی یابند.'
           }
         },
         {
@@ -475,7 +475,7 @@ export function getLocalizedFaqSchema(locale: string = 'en') {
           'name': 'په ګوګل پلی کې د صافي پي مخکې نوم لیکنه څنګه ترسره کېږي؟',
           'acceptedAnswer': {
             '@type': 'Answer',
-            'text': 'کاروونکي کولی شي په ګوګل پلی سټور کې د net.safipay.app له لارې د صافي پي رسمي اپلیکیشن مخکې نوم لیکنه (Pre-Register) کړي ترڅو په اروپایي بانکدارۍ او کارتونو کې لومړیتوب ترلاسه کړي.'
+            'text': 'کاروونکي کولی شي په ګوګل پلی سټور کې د net.safipay.app له لارې د صافي پي رسمي اپلیکیشن په مستقیم ډول ډاونلوډ کړي ترڅو اروپایي بانکدارۍ او کارتونو ته لاسرسی ومومي.'
           }
         }
       ]
@@ -530,10 +530,10 @@ export function getLocalizedFaqSchema(locale: string = 'en') {
       },
       {
         '@type': 'Question',
-        'name': 'How do I pre-register for the SafiPay app on Google Play?',
+        'name': 'How do I download the SafiPay app on Google Play?',
         'acceptedAnswer': {
           '@type': 'Answer',
-          'text': 'The official SafiPay Android application (package: net.safipay.app) is now open for pre-registration on the Google Play Store. Users can pre-register directly to gain day-one priority access to dedicated IBAN banking, virtual Visa cards, and biometric authentication.'
+          'text': 'The official SafiPay Android application (package: net.safipay.app) is now live and available for download on the Google Play Store. Users can install it directly to access dedicated IBAN banking, virtual Visa cards, and biometric authentication.'
         }
       },
       {
