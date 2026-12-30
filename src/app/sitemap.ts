@@ -39,6 +39,7 @@ const staticRoutes = [
   { path: '/founder/mujtaba-rahmani', changeFrequency: 'monthly' as const, priority: 0.9 },
   { path: '/founder/shirin-gol-ahmadi', changeFrequency: 'monthly' as const, priority: 0.9 },
   { path: '/founder/mobin-hassani', changeFrequency: 'monthly' as const, priority: 0.9 },
+  { path: '/founder/faisal-salem', changeFrequency: 'monthly' as const, priority: 0.9 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
