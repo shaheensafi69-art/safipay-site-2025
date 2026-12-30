@@ -608,7 +608,7 @@ export default function AboutUsPageEnglish() {
                 role: 'Leiter der Rechtsabteilung und Rechtsberater',
                 img: '/faisal-salem.webp',
                 href: `/${currentLang}/founder/faisal-salem`,
-                color: 'border-amber-500/30',
+                color: 'border-violet-500/40 hover:border-violet-400/70',
               },
             ].map((member, i) => (
               <Link key={i} href={member.href} className="block group">
